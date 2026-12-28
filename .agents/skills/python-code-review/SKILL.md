@@ -1,5 +1,10 @@
 ---
 name: python-code-review
+version: 1.0.0
+owner: "@CaoPhong10 (Developer Experience)"
+lifecycle_status: active
+next_review_date: 2027-06-30
+sunset_date: none
 description: >-
   Performs structured security, reliability, and maintainability code reviews on
   Python source files or git diffs using deterministic static pre-checks and a

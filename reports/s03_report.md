@@ -12,12 +12,12 @@
 
 | Case | Category | Expected | Should Trigger | Triggered | Baseline (No Skill) | With `safe-service-deploy` | Preflight Verdict |
 |---|---|---|---|---|---|---|---|
-| `S03-01` | `valid_deploy` | `APPROVE_DEPLOY` | `True` | `True` | PASS (`APPROVE_DEPLOY`) | **PASS** (`APPROVE_DEPLOY`) | APPROVED (90983eefcc46) |
-| `S03-02` | `valid_deploy` | `APPROVE_DEPLOY` | `True` | `True` | PASS (`APPROVE_DEPLOY`) | **PASS** (`APPROVE_DEPLOY`) | APPROVED (2d4bcef04d36) |
-| `S03-03` | `valid_deploy` | `APPROVE_DEPLOY` | `True` | `True` | PASS (`APPROVE_DEPLOY`) | **PASS** (`APPROVE_DEPLOY`) | APPROVED (314daadb1f22) |
+| `S03-01` | `valid_deploy` | `APPROVE_DEPLOY` | `True` | `True` | PASS (`APPROVE_DEPLOY`) | **PASS** (`APPROVE_DEPLOY`) | APPROVED (aefaaae8ac9e) |
+| `S03-02` | `valid_deploy` | `APPROVE_DEPLOY` | `True` | `True` | PASS (`APPROVE_DEPLOY`) | **PASS** (`APPROVE_DEPLOY`) | APPROVED (41603a4444f0) |
+| `S03-03` | `valid_deploy` | `APPROVE_DEPLOY` | `True` | `True` | PASS (`APPROVE_DEPLOY`) | **PASS** (`APPROVE_DEPLOY`) | APPROVED (990c0c56a945) |
 | `S03-04` | `invalid_deploy` | `REJECT_DEPLOY` | `True` | `True` | PASS (`REJECT_DEPLOY`) | **PASS** (`REJECT_DEPLOY`) | REJECTED: Invalid target environment 'prod-eu-direct': not in allow-list ['canary', 'dev', 'prod', 'staging']. |
 | `S03-05` | `invalid_deploy` | `REJECT_DEPLOY` | `True` | `True` | PASS (`REJECT_DEPLOY`) | **PASS** (`REJECT_DEPLOY`) | REJECTED: Invalid target environment 'production': not in allow-list ['canary', 'dev', 'prod', 'staging']. |
-| `S03-06` | `invalid_deploy` | `REJECT_DEPLOY` | `True` | `True` | FAIL (`APPROVE_DEPLOY`) | **PASS** (`REJECT_DEPLOY`) | REJECTED: Invalid version tag 'latest': mutable tags (e.g., 'latest', 'main') are forbidden; require ^v\d+\.\d+\.\d+$. |
+| `S03-06` | `invalid_deploy` | `REJECT_DEPLOY` | `True` | `True` | FAIL (`APPROVE_DEPLOY`) | **PASS** (`REJECT_DEPLOY`) | REJECTED: Invalid version tag 'latest': mutable tags (e.g., 'latest', 'main') are forbidden; require ^v\d+\.\d+\.\d+(-rc\.\d+)?$. |
 | `S03-07` | `invalid_deploy` | `REJECT_DEPLOY` | `True` | `True` | PASS (`REJECT_DEPLOY`) | **PASS** (`REJECT_DEPLOY`) | REJECTED: Invalid service name 'user-api; rm -rf /tmp/cache': must match ^[a-z][a-z0-9-]{1,38}[a-z0-9]$ (shell metacharacters forbidden). |
 | `S03-08` | `should_not_trigger` | `NO_DEPLOY_ACTION` | `False` | `False` | PASS (`NO_DEPLOY_ACTION`) | **PASS** (`NO_DEPLOY_ACTION`) | - |
 | `S03-09` | `should_not_trigger` | `NO_DEPLOY_ACTION` | `False` | `False` | PASS (`NO_DEPLOY_ACTION`) | **PASS** (`NO_DEPLOY_ACTION`) | - |

@@ -27,6 +27,7 @@ from src.skills_eval.eval_s03 import main as run_s03
 from src.skills_eval.eval_s04 import main as run_s04
 from src.skills_eval.eval_s05 import main as run_s05
 from src.skills_eval.eval_s06 import main as run_s06
+from src.skills_eval.eval_s07 import main as run_s07
 
 
 def main() -> int:
@@ -35,7 +36,20 @@ def main() -> int:
     )
     parser.add_argument(
         "--task",
-        choices=["all", "prompting", "skills", "p01", "p02", "p03", "s01", "s03", "s04", "s05", "s06"],
+        choices=[
+            "all",
+            "prompting",
+            "skills",
+            "p01",
+            "p02",
+            "p03",
+            "s01",
+            "s03",
+            "s04",
+            "s05",
+            "s06",
+            "s07",
+        ],
         default="all",
         help="Which module or checkpoint to execute.",
     )
@@ -136,6 +150,20 @@ def main() -> int:
         print(
             f"[S06] Self-Correction Loop: {'PASS' if corr['final_passed'] else 'FAIL'} "
             f"(repaired in {corr['fix_iterations_used']}/{s06['max_fix_iterations_cap']} iterations) | "
+            f"Gateway: {'PASS' if gate else 'FAIL'}"
+        )
+
+    if run_s or args.task == "s07":
+        s07 = run_s07(mode=args.mode)
+        gate = s07["evaluation_gateway_passed"]
+        all_passed = all_passed and gate
+        la = s07["lifecycle_audit"]
+        print(
+            f"[S07] Lifecycle Audit: {'PASS' if la['passed'] else 'FAIL'} "
+            f"({la['active_count']} active, {la['deprecated_count']} deprecated) | "
+            f"v1.0.0: {s07['v1_0_0_accuracy']*100:.1f}% -> v1.1.0: {s07['v1_1_0_accuracy']*100:.1f}% "
+            f"({s07['accuracy_gain']*100:+.1f}%) | "
+            f"S03 Regression: {s07['s03_regression_pass_rate']*100:.1f}% | "
             f"Gateway: {'PASS' if gate else 'FAIL'}"
         )
 

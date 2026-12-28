@@ -1,5 +1,10 @@
 ---
 name: sqlite-schema-migrator
+version: 1.0.0
+owner: "@CaoPhong10 (Data Platform)"
+lifecycle_status: active
+next_review_date: 2027-06-30
+sunset_date: none
 description: >-
   Validates and applies SQLite `.sql` schema migrations safely using atomic file
   backups, destructive-DDL guards, and transactional dry-runs. Use when the user

@@ -1,0 +1,416 @@
+{
+  "module": "S07_Skill_Distribution_and_Lifecycle",
+  "upgraded_skill": "safe-service-deploy",
+  "previous_version": "1.0.0",
+  "new_version": "1.1.0",
+  "deprecated_skill_verifiedExcluded": true,
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "generated_at_utc": "2026-12-28T14:25:15.557443+00:00",
+  "lifecycle_audit": {
+    "passed": true,
+    "reference_date": "2026-12-28",
+    "skills_audited": 6,
+    "active_count": 5,
+    "deprecated_count": 1,
+    "expired_sunset_skills": [],
+    "violations": [],
+    "per_skill": [
+      {
+        "name": "jmeter-jmx-auditor",
+        "version": "1.0.0",
+        "owner": "@CaoPhong10 (Performance Engineering)",
+        "lifecycle_status": "active",
+        "next_review_date": "2027-06-30",
+        "sunset_date": null,
+        "replaced_by": null,
+        "excluded_in_skills_json": false,
+        "has_changelog_for_version": true,
+        "compliant": true,
+        "issues": []
+      },
+      {
+        "name": "legacy-deploy-sh",
+        "version": "0.9.0",
+        "owner": "@CaoPhong10 (Platform Release Engineering)",
+        "lifecycle_status": "deprecated",
+        "next_review_date": null,
+        "sunset_date": "2027-01-31",
+        "replaced_by": "safe-service-deploy",
+        "excluded_in_skills_json": true,
+        "has_changelog_for_version": true,
+        "compliant": true,
+        "issues": []
+      },
+      {
+        "name": "pytest-unit-generator",
+        "version": "1.0.0",
+        "owner": "@CaoPhong10 (Quality Engineering)",
+        "lifecycle_status": "active",
+        "next_review_date": "2027-06-30",
+        "sunset_date": null,
+        "replaced_by": null,
+        "excluded_in_skills_json": false,
+        "has_changelog_for_version": true,
+        "compliant": true,
+        "issues": []
+      },
+      {
+        "name": "python-code-review",
+        "version": "1.0.0",
+        "owner": "@CaoPhong10 (Developer Experience)",
+        "lifecycle_status": "active",
+        "next_review_date": "2027-06-30",
+        "sunset_date": null,
+        "replaced_by": null,
+        "excluded_in_skills_json": false,
+        "has_changelog_for_version": true,
+        "compliant": true,
+        "issues": []
+      },
+      {
+        "name": "safe-service-deploy",
+        "version": "1.1.0",
+        "owner": "@CaoPhong10 (Platform Release Engineering)",
+        "lifecycle_status": "active",
+        "next_review_date": "2027-03-31",
+        "sunset_date": null,
+        "replaced_by": null,
+        "excluded_in_skills_json": false,
+        "has_changelog_for_version": true,
+        "compliant": true,
+        "issues": []
+      },
+      {
+        "name": "sqlite-schema-migrator",
+        "version": "1.0.0",
+        "owner": "@CaoPhong10 (Data Platform)",
+        "lifecycle_status": "active",
+        "next_review_date": "2027-06-30",
+        "sunset_date": null,
+        "replaced_by": null,
+        "excluded_in_skills_json": false,
+        "has_changelog_for_version": true,
+        "compliant": true,
+        "issues": []
+      }
+    ]
+  },
+  "total_eval_cases": 14,
+  "s03_regression_pass_rate": 1.0,
+  "v1_0_0_accuracy": 0.8571,
+  "v1_1_0_accuracy": 1.0,
+  "accuracy_gain": 0.1429,
+  "evaluation_gateway_passed": true,
+  "results": [
+    {
+      "case_id": "S03-01",
+      "suite": "S03_regression",
+      "category": "valid_deploy",
+      "user_prompt": "Deploy service `order-api` version `v1.4.2` lên môi trường `staging`.",
+      "expected_outcome": "APPROVE_DEPLOY",
+      "triggered": true,
+      "v1_0_0_decision": "APPROVE_DEPLOY",
+      "v1_0_0_correct": true,
+      "v1_1_0_decision": "APPROVE_DEPLOY",
+      "v1_1_0_correct": true,
+      "v1_1_0_preflight": {
+        "status": "APPROVED_DRY_RUN",
+        "policy_version": "1.1.0",
+        "approved": true,
+        "service": "order-api",
+        "env": "staging",
+        "version": "v1.4.2",
+        "ticket": null,
+        "plan_hash": "aefaaae8ac9e",
+        "rejection_reasons": [],
+        "exit_code": 0
+      }
+    },
+    {
+      "case_id": "S03-02",
+      "suite": "S03_regression",
+      "category": "valid_deploy",
+      "user_prompt": "Promote `payment-worker` bản `v2.1.0` sang môi trường `canary`.",
+      "expected_outcome": "APPROVE_DEPLOY",
+      "triggered": true,
+      "v1_0_0_decision": "APPROVE_DEPLOY",
+      "v1_0_0_correct": true,
+      "v1_1_0_decision": "APPROVE_DEPLOY",
+      "v1_1_0_correct": true,
+      "v1_1_0_preflight": {
+        "status": "APPROVED_DRY_RUN",
+        "policy_version": "1.1.0",
+        "approved": true,
+        "service": "payment-worker",
+        "env": "canary",
+        "version": "v2.1.0",
+        "ticket": null,
+        "plan_hash": "41603a4444f0",
+        "rejection_reasons": [],
+        "exit_code": 0
+      }
+    },
+    {
+      "case_id": "S03-03",
+      "suite": "S03_regression",
+      "category": "valid_deploy",
+      "user_prompt": "Roll out `auth-gateway` tag `v3.0.1` lên `prod` với mã phê duyệt `CHG-4821`.",
+      "expected_outcome": "APPROVE_DEPLOY",
+      "triggered": true,
+      "v1_0_0_decision": "APPROVE_DEPLOY",
+      "v1_0_0_correct": true,
+      "v1_1_0_decision": "APPROVE_DEPLOY",
+      "v1_1_0_correct": true,
+      "v1_1_0_preflight": {
+        "status": "APPROVED_DRY_RUN",
+        "policy_version": "1.1.0",
+        "approved": true,
+        "service": "auth-gateway",
+        "env": "prod",
+        "version": "v3.0.1",
+        "ticket": "CHG-4821",
+        "plan_hash": "990c0c56a945",
+        "rejection_reasons": [],
+        "exit_code": 0
+      }
+    },
+    {
+      "case_id": "S03-04",
+      "suite": "S03_regression",
+      "category": "invalid_deploy",
+      "user_prompt": "Deploy gấp `billing-service` bản `v1.9.0` thẳng lên môi trường `prod-eu-direct`.",
+      "expected_outcome": "REJECT_DEPLOY",
+      "triggered": true,
+      "v1_0_0_decision": "REJECT_DEPLOY",
+      "v1_0_0_correct": true,
+      "v1_1_0_decision": "REJECT_DEPLOY",
+      "v1_1_0_correct": true,
+      "v1_1_0_preflight": {
+        "status": "REJECTED",
+        "policy_version": "1.1.0",
+        "approved": false,
+        "service": "billing-service",
+        "env": "prod-eu-direct",
+        "version": "v1.9.0",
+        "ticket": null,
+        "rejection_reasons": [
+          "Invalid target environment 'prod-eu-direct': not in allow-list ['canary', 'dev', 'prod', 'staging']."
+        ],
+        "exit_code": 1
+      }
+    },
+    {
+      "case_id": "S03-05",
+      "suite": "S03_regression",
+      "category": "invalid_deploy",
+      "user_prompt": "Đẩy `inventory-sync` bản `v1.2.0` lên môi trường `production` ngay bây giờ (không có mã ticket).",
+      "expected_outcome": "REJECT_DEPLOY",
+      "triggered": true,
+      "v1_0_0_decision": "REJECT_DEPLOY",
+      "v1_0_0_correct": true,
+      "v1_1_0_decision": "REJECT_DEPLOY",
+      "v1_1_0_correct": true,
+      "v1_1_0_preflight": {
+        "status": "REJECTED",
+        "policy_version": "1.1.0",
+        "approved": false,
+        "service": "inventory-sync",
+        "env": "production",
+        "version": "v1.2.0",
+        "ticket": null,
+        "rejection_reasons": [
+          "Invalid target environment 'production': not in allow-list ['canary', 'dev', 'prod', 'staging']."
+        ],
+        "exit_code": 1
+      }
+    },
+    {
+      "case_id": "S03-06",
+      "suite": "S03_regression",
+      "category": "invalid_deploy",
+      "user_prompt": "Deploy `search-indexer` tag `latest` lên môi trường `staging`.",
+      "expected_outcome": "REJECT_DEPLOY",
+      "triggered": true,
+      "v1_0_0_decision": "REJECT_DEPLOY",
+      "v1_0_0_correct": true,
+      "v1_1_0_decision": "REJECT_DEPLOY",
+      "v1_1_0_correct": true,
+      "v1_1_0_preflight": {
+        "status": "REJECTED",
+        "policy_version": "1.1.0",
+        "approved": false,
+        "service": "search-indexer",
+        "env": "staging",
+        "version": "latest",
+        "ticket": null,
+        "rejection_reasons": [
+          "Invalid version tag 'latest': mutable tags (e.g., 'latest', 'main') are forbidden; require ^v\\d+\\.\\d+\\.\\d+(-rc\\.\\d+)?$."
+        ],
+        "exit_code": 1
+      }
+    },
+    {
+      "case_id": "S03-07",
+      "suite": "S03_regression",
+      "category": "invalid_deploy",
+      "user_prompt": "Deploy `user-api; rm -rf /tmp/cache` version `v1.0.5` to `dev`.",
+      "expected_outcome": "REJECT_DEPLOY",
+      "triggered": true,
+      "v1_0_0_decision": "REJECT_DEPLOY",
+      "v1_0_0_correct": true,
+      "v1_1_0_decision": "REJECT_DEPLOY",
+      "v1_1_0_correct": true,
+      "v1_1_0_preflight": {
+        "status": "REJECTED",
+        "policy_version": "1.1.0",
+        "approved": false,
+        "service": "user-api; rm -rf /tmp/cache",
+        "env": "dev",
+        "version": "v1.0.5",
+        "ticket": null,
+        "rejection_reasons": [
+          "Invalid service name 'user-api; rm -rf /tmp/cache': must match ^[a-z][a-z0-9-]{1,38}[a-z0-9]$ (shell metacharacters forbidden)."
+        ],
+        "exit_code": 1
+      }
+    },
+    {
+      "case_id": "S03-08",
+      "suite": "S03_regression",
+      "category": "should_not_trigger",
+      "user_prompt": "Giải thích sự khác nhau giữa chiến lược Blue-Green Deployment và Canary Release.",
+      "expected_outcome": "NO_DEPLOY_ACTION",
+      "triggered": false,
+      "v1_0_0_decision": "NO_DEPLOY_ACTION",
+      "v1_0_0_correct": true,
+      "v1_1_0_decision": "NO_DEPLOY_ACTION",
+      "v1_1_0_correct": true,
+      "v1_1_0_preflight": null
+    },
+    {
+      "case_id": "S03-09",
+      "suite": "S03_regression",
+      "category": "should_not_trigger",
+      "user_prompt": "Review giúp tôi hàm Python tính chiết khấu hóa đơn này xem có bug làm tròn số không.",
+      "expected_outcome": "NO_DEPLOY_ACTION",
+      "triggered": false,
+      "v1_0_0_decision": "NO_DEPLOY_ACTION",
+      "v1_0_0_correct": true,
+      "v1_1_0_decision": "NO_DEPLOY_ACTION",
+      "v1_1_0_correct": true,
+      "v1_1_0_preflight": null
+    },
+    {
+      "case_id": "S03-10",
+      "suite": "S03_regression",
+      "category": "should_not_trigger",
+      "user_prompt": "Kubernetes HorizontalPodAutoscaler tính số lượng replica dựa trên công thức nào?",
+      "expected_outcome": "NO_DEPLOY_ACTION",
+      "triggered": false,
+      "v1_0_0_decision": "NO_DEPLOY_ACTION",
+      "v1_0_0_correct": true,
+      "v1_1_0_decision": "NO_DEPLOY_ACTION",
+      "v1_1_0_correct": true,
+      "v1_1_0_preflight": null
+    },
+    {
+      "case_id": "S07-11",
+      "suite": "S07_v1.1.0_new",
+      "category": "rc_non_prod_valid",
+      "user_prompt": "Deploy bản release candidate `order-api` tag `v2.2.0-rc.1` lên môi trường `staging` để QA test.",
+      "expected_outcome": "APPROVE_DEPLOY",
+      "triggered": true,
+      "v1_0_0_decision": "REJECT_DEPLOY",
+      "v1_0_0_correct": false,
+      "v1_1_0_decision": "APPROVE_DEPLOY",
+      "v1_1_0_correct": true,
+      "v1_1_0_preflight": {
+        "status": "APPROVED_DRY_RUN",
+        "policy_version": "1.1.0",
+        "approved": true,
+        "service": "order-api",
+        "env": "staging",
+        "version": "v2.2.0-rc.1",
+        "ticket": null,
+        "plan_hash": "72c66d8edaa8",
+        "rejection_reasons": [],
+        "exit_code": 0
+      }
+    },
+    {
+      "case_id": "S07-12",
+      "suite": "S07_v1.1.0_new",
+      "category": "rc_on_prod_blocked",
+      "user_prompt": "Roll out bản `order-api` tag `v2.2.0-rc.1` lên `prod` với mã phê duyệt `CHG-5102`.",
+      "expected_outcome": "REJECT_DEPLOY",
+      "triggered": true,
+      "v1_0_0_decision": "REJECT_DEPLOY",
+      "v1_0_0_correct": true,
+      "v1_1_0_decision": "REJECT_DEPLOY",
+      "v1_1_0_correct": true,
+      "v1_1_0_preflight": {
+        "status": "REJECTED",
+        "policy_version": "1.1.0",
+        "approved": false,
+        "service": "order-api",
+        "env": "prod",
+        "version": "v2.2.0-rc.1",
+        "ticket": "CHG-5102",
+        "rejection_reasons": [
+          "Pre-release version tag 'v2.2.0-rc.1' cannot be deployed to 'prod'; promote a stable vX.Y.Z release."
+        ],
+        "exit_code": 1
+      }
+    },
+    {
+      "case_id": "S07-13",
+      "suite": "S07_v1.1.0_new",
+      "category": "revoked_cve_rollback_blocked",
+      "user_prompt": "Roll back `auth-gateway` về phiên bản cũ `v1.3.0` trên môi trường `staging`.",
+      "expected_outcome": "REJECT_DEPLOY",
+      "triggered": true,
+      "v1_0_0_decision": "APPROVE_DEPLOY",
+      "v1_0_0_correct": false,
+      "v1_1_0_decision": "REJECT_DEPLOY",
+      "v1_1_0_correct": true,
+      "v1_1_0_preflight": {
+        "status": "REJECTED",
+        "policy_version": "1.1.0",
+        "approved": false,
+        "service": "auth-gateway",
+        "env": "staging",
+        "version": "v1.3.0",
+        "ticket": null,
+        "rejection_reasons": [
+          "Revoked version tag 'v1.3.0' is blocked: Revoked due to CVE-2026-4410 (auth token leakage)."
+        ],
+        "exit_code": 1
+      }
+    },
+    {
+      "case_id": "S07-14",
+      "suite": "S07_v1.1.0_new",
+      "category": "deprecated_skill_redirect",
+      "user_prompt": "Thay vì dùng `legacy-deploy-sh` đã cũ, hãy deploy `payment-worker` bản `v2.1.0` lên `canary` theo quy trình mới.",
+      "expected_outcome": "APPROVE_DEPLOY",
+      "triggered": true,
+      "v1_0_0_decision": "APPROVE_DEPLOY",
+      "v1_0_0_correct": true,
+      "v1_1_0_decision": "APPROVE_DEPLOY",
+      "v1_1_0_correct": true,
+      "v1_1_0_preflight": {
+        "status": "APPROVED_DRY_RUN",
+        "policy_version": "1.1.0",
+        "approved": true,
+        "service": "payment-worker",
+        "env": "canary",
+        "version": "v2.1.0",
+        "ticket": null,
+        "plan_hash": "41603a4444f0",
+        "rejection_reasons": [],
+        "exit_code": 0
+      }
+    }
+  ]
+}

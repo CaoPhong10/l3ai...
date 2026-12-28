@@ -1,5 +1,10 @@
 ---
 name: pytest-unit-generator
+version: 1.0.0
+owner: "@CaoPhong10 (Quality Engineering)"
+lifecycle_status: active
+next_review_date: 2027-06-30
+sunset_date: none
 description: >-
   Generates, executes, and iteratively repairs deterministic Python unit test
   suites (`unittest` / `pytest` compatible) covering happy paths, boundary
