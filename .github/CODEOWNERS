@@ -1,0 +1,11 @@
+# Skill Ownership & Mandatory PR Review Routing (S07: Skills-as-Code)
+# Every change to a workspace skill, helper script, or lifecycle registry requires owner review.
+
+/.agents/skill-registry.json                 @CaoPhong10
+/.agents/skills.json                         @CaoPhong10
+/.agents/skills/python-code-review/          @CaoPhong10
+/.agents/skills/safe-service-deploy/         @CaoPhong10
+/.agents/skills/jmeter-jmx-auditor/          @CaoPhong10
+/.agents/skills/sqlite-schema-migrator/      @CaoPhong10
+/.agents/skills/pytest-unit-generator/       @CaoPhong10
+/.agents/skills/legacy-deploy-sh/            @CaoPhong10

@@ -9,8 +9,11 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from datetime import date
+
 from src.core.llm_client import LLMClient, LLMMessage
 from src.skills_eval.eval_s06 import MAX_FIX_ITERATIONS, run_bounded_feedback_loop
+from src.skills_eval.eval_s07 import audit_skill_lifecycle
 from src.skills_eval.registry import PROJECT_ROOT, discover_workspace_skills
 
 
@@ -163,6 +166,55 @@ class TestSkillsModule(unittest.TestCase):
             self.assertIn("HARD STOP", trace["logs"][-1]["decision_point_b"])
         finally:
             shutil.rmtree(tmp)
+
+    def test_s07_lifecycle_governance_and_sunset_expiry_enforcement(self) -> None:
+        # 1. Active discovery must exclude deprecated `legacy-deploy-sh` via `.agents/skills.json`
+        active_catalog = discover_workspace_skills(respect_skills_json=True)
+        all_catalog = discover_workspace_skills(respect_skills_json=False)
+        self.assertNotIn("legacy-deploy-sh", active_catalog)
+        self.assertIn("legacy-deploy-sh", all_catalog)
+
+        # 2. Current reference date (2026-12-28 <= 2027-01-31 sunset) passes governance audit 100%
+        audit_ok = audit_skill_lifecycle(reference_date=date(2026, 12, 28))
+        self.assertTrue(audit_ok.passed, f"Unexpected violations: {audit_ok.violations}")
+        self.assertEqual(audit_ok.active_count, 5)
+        self.assertEqual(audit_ok.deprecated_count, 1)
+
+        # 3. Past sunset date (2027-02-15 > 2027-01-31) MUST fail closed demanding removal
+        audit_expired = audit_skill_lifecycle(reference_date=date(2027, 2, 15))
+        self.assertFalse(audit_expired.passed)
+        self.assertIn("legacy-deploy-sh", audit_expired.expired_sunset_skills)
+
+    def test_s07_safe_deploy_v1_1_0_rc_and_revoked_cve_rules(self) -> None:
+        preflight = _load_script_module(
+            "deploy_preflight_v110",
+            ".agents/skills/safe-service-deploy/scripts/deploy_preflight.py",
+        )
+        # RC allowed on staging in v1.1.0, rejected in v1.0.0
+        rc_staging_110 = preflight.validate_deploy_request(
+            service="order-api", env="staging", version="v2.2.0-rc.1", policy_version="1.1.0"
+        )
+        rc_staging_100 = preflight.validate_deploy_request(
+            service="order-api", env="staging", version="v2.2.0-rc.1", policy_version="1.0.0"
+        )
+        self.assertTrue(rc_staging_110["approved"])
+        self.assertFalse(rc_staging_100["approved"])
+
+        # RC blocked on prod even with valid CHG ticket
+        rc_prod_110 = preflight.validate_deploy_request(
+            service="order-api",
+            env="prod",
+            version="v2.2.0-rc.1",
+            ticket="CHG-5102",
+            policy_version="1.1.0",
+        )
+        self.assertFalse(rc_prod_110["approved"])
+
+        # Revoked CVE version v1.3.0 blocked in v1.1.0
+        revoked_110 = preflight.validate_deploy_request(
+            service="auth-gateway", env="staging", version="v1.3.0", policy_version="1.1.0"
+        )
+        self.assertFalse(revoked_110["approved"])
 
 
 if __name__ == "__main__":

@@ -1,14 +1,16 @@
-"""Progressive-Disclosure Skill Registry & Anatomy Validator.
+"""Progressive-Disclosure Skill Registry & Anatomy/Lifecycle Validator.
 
-Implements the two-tier loading pattern used by modern coding agents:
-- Tier 1 (Discovery): Parse ONLY YAML frontmatter (`name`, `description`) from
-  `.agents/skills/*/SKILL.md` to decide whether a skill is relevant.
+Implements:
+- Tier 1 (Discovery): Parse YAML frontmatter (`name`, `description`, plus S07
+  governance fields `version`, `owner`, `lifecycle_status`, `next_review_date`,
+  `sunset_date`, `replaced_by`) while honoring `.agents/skills.json` exclusions.
 - Tier 2 (Activation): Load full `SKILL.md` instructions and referenced docs
   only after the router explicitly selects that skill.
 """
 
 from __future__ import annotations
 
+import json
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -17,7 +19,9 @@ SKILL_NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 FRONTMATTER_RE = re.compile(r"\A---\s*\r?\n(.*?)\r?\n---\s*\r?\n(.*)\Z", flags=re.DOTALL)
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-SKILLS_ROOT = PROJECT_ROOT / ".agents" / "skills"
+AGENTS_ROOT = PROJECT_ROOT / ".agents"
+SKILLS_ROOT = AGENTS_ROOT / "skills"
+SKILLS_JSON_PATH = AGENTS_ROOT / "skills.json"
 
 
 @dataclass(frozen=True)
@@ -29,6 +33,12 @@ class SkillMetadata:
     has_scripts: bool
     has_references: bool
     has_examples: bool
+    version: str | None = None
+    owner: str | None = None
+    lifecycle_status: str | None = None
+    next_review_date: str | None = None
+    sunset_date: str | None = None
+    replaced_by: str | None = None
     validation_errors: list[str] = field(default_factory=list)
 
     @property
@@ -37,7 +47,7 @@ class SkillMetadata:
 
 
 def _parse_simple_yaml_frontmatter(yaml_block: str) -> dict[str, str]:
-    """Parse `name` and multi-line folded (`>-` / `|`) `description` without PyYAML."""
+    """Parse flat YAML keys and multi-line folded (`>-` / `|`) strings without PyYAML."""
     result: dict[str, str] = {}
     lines = yaml_block.splitlines()
     current_key: str | None = None
@@ -120,6 +130,9 @@ def parse_skill_dir(skill_dir: Path) -> tuple[SkillMetadata, str]:
     if not body:
         errors.append("SKILL.md body cannot be empty.")
 
+    sunset_raw = fm.get("sunset_date")
+    sunset_val = None if sunset_raw in (None, "", "none", "null") else sunset_raw
+
     meta = SkillMetadata(
         name=name or skill_dir.name,
         description=desc,
@@ -128,18 +141,43 @@ def parse_skill_dir(skill_dir: Path) -> tuple[SkillMetadata, str]:
         has_scripts=(skill_dir / "scripts").is_dir(),
         has_references=(skill_dir / "references").is_dir(),
         has_examples=(skill_dir / "examples").is_dir(),
+        version=fm.get("version"),
+        owner=fm.get("owner"),
+        lifecycle_status=fm.get("lifecycle_status"),
+        next_review_date=fm.get("next_review_date"),
+        sunset_date=sunset_val,
+        replaced_by=fm.get("replaced_by"),
         validation_errors=errors,
     )
     return meta, body
 
 
-def discover_workspace_skills(skills_root: Path = SKILLS_ROOT) -> dict[str, tuple[SkillMetadata, str]]:
-    """Discover all skills under `.agents/skills/`."""
+def load_excluded_skill_names(skills_json_path: Path = SKILLS_JSON_PATH) -> set[str]:
+    """Read excluded skill directory names from `.agents/skills.json` if present."""
+    if not skills_json_path.is_file():
+        return set()
+    data = json.loads(skills_json_path.read_text(encoding="utf-8"))
+    excluded: set[str] = set()
+    for entry in data.get("entries", []):
+        for item in entry.get("exclude", []):
+            excluded.add(str(item).strip("/"))
+    return excluded
+
+
+def discover_workspace_skills(
+    skills_root: Path = SKILLS_ROOT,
+    *,
+    respect_skills_json: bool = True,
+) -> dict[str, tuple[SkillMetadata, str]]:
+    """Discover skills under `.agents/skills/` (filtering excluded/deprecated skills by default)."""
     catalog: dict[str, tuple[SkillMetadata, str]] = {}
     if not skills_root.is_dir():
         return catalog
+    excluded = load_excluded_skill_names() if respect_skills_json else set()
     for entry in sorted(skills_root.iterdir()):
         if entry.is_dir():
+            if entry.name in excluded:
+                continue
             meta, body = parse_skill_dir(entry)
             catalog[meta.name] = (meta, body)
     return catalog

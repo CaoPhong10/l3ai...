@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0.0",
+  "governance_policy": {
+    "require_codeowner": true,
+    "require_semver": true,
+    "require_changelog_on_bump": true,
+    "max_deprecation_window_days": 90
+  },
+  "skills": [
+    {
+      "name": "python-code-review",
+      "version": "1.0.0",
+      "owner": "@CaoPhong10",
+      "team": "developer-experience",
+      "lifecycle_status": "active",
+      "next_review_date": "2027-06-30",
+      "sunset_date": null,
+      "replaced_by": null,
+      "changelog": ".agents/skills/python-code-review/CHANGELOG.md"
+    },
+    {
+      "name": "safe-service-deploy",
+      "version": "1.1.0",
+      "owner": "@CaoPhong10",
+      "team": "platform-release-eng",
+      "lifecycle_status": "active",
+      "next_review_date": "2027-03-31",
+      "sunset_date": null,
+      "replaced_by": null,
+      "replaces": "legacy-deploy-sh",
+      "changelog": ".agents/skills/safe-service-deploy/CHANGELOG.md"
+    },
+    {
+      "name": "jmeter-jmx-auditor",
+      "version": "1.0.0",
+      "owner": "@CaoPhong10",
+      "team": "performance-engineering",
+      "lifecycle_status": "active",
+      "next_review_date": "2027-06-30",
+      "sunset_date": null,
+      "replaced_by": null,
+      "changelog": ".agents/skills/jmeter-jmx-auditor/CHANGELOG.md"
+    },
+    {
+      "name": "sqlite-schema-migrator",
+      "version": "1.0.0",
+      "owner": "@CaoPhong10",
+      "team": "data-platform",
+      "lifecycle_status": "active",
+      "next_review_date": "2027-06-30",
+      "sunset_date": null,
+      "replaced_by": null,
+      "changelog": ".agents/skills/sqlite-schema-migrator/CHANGELOG.md"
+    },
+    {
+      "name": "pytest-unit-generator",
+      "version": "1.0.0",
+      "owner": "@CaoPhong10",
+      "team": "quality-engineering",
+      "lifecycle_status": "active",
+      "next_review_date": "2027-06-30",
+      "sunset_date": null,
+      "replaced_by": null,
+      "changelog": ".agents/skills/pytest-unit-generator/CHANGELOG.md"
+    },
+    {
+      "name": "legacy-deploy-sh",
+      "version": "0.9.0",
+      "owner": "@CaoPhong10",
+      "team": "platform-release-eng",
+      "lifecycle_status": "deprecated",
+      "deprecated_since": "2026-12-01",
+      "next_review_date": null,
+      "sunset_date": "2027-01-31",
+      "replaced_by": "safe-service-deploy",
+      "changelog": ".agents/skills/legacy-deploy-sh/CHANGELOG.md"
+    }
+  ]
+}

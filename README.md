@@ -23,6 +23,7 @@ All 5 skills live in `.agents/skills/<skill-name>/SKILL.md` following progressiv
 | **S04 · Description & Trigger Engineering** | `.agents/skills/jmeter-jmx-auditor/` (`SKILL.md`, `scripts/audit_jmx.py`, `examples/checkout_plan.jmx`) | `src/skills_eval/eval_s04.py` → `reports/s04_report.md` |
 | **S05 · Skill Runtime: Tools, Scripts & Permissions** | `.agents/skills/sqlite-schema-migrator/` (`SKILL.md`, `scripts/apply_migration.py`, `references/permissions-matrix.md`) | `src/skills_eval/eval_s05.py` → `reports/s05_report.md` |
 | **S06 · Skill Instructions: Workflows & Feedback Loops** | `.agents/skills/pytest-unit-generator/` (`SKILL.md`, `scripts/run_and_verify_tests.py`, `examples/invoice_discount.py`) | `src/skills_eval/eval_s06.py` → `reports/s06_report.md` |
+| **S07 · Skill Distribution & Lifecycle** | `safe-service-deploy` (`v1.0.0` -> `v1.1.0` + `CHANGELOG.md`), deprecated `legacy-deploy-sh` (`sunset_date: 2027-01-31`), `.agents/skill-registry.json`, `.agents/skills.json`, `.github/CODEOWNERS`, `.github/workflows/skill-ci.yml` | `src/skills_eval/eval_s07.py` → `reports/s07_report.md` & `reports/s07_pr_body.md` |
 
 ---
 

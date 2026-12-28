@@ -1,5 +1,10 @@
 ---
 name: jmeter-jmx-auditor
+version: 1.0.0
+owner: "@CaoPhong10 (Performance Engineering)"
+lifecycle_status: active
+next_review_date: 2027-06-30
+sunset_date: none
 description: >-
   Audits Apache JMeter `.jmx` XML test plan files for thread-group ramp-up risks,
   enabled GUI listeners (`View Results Tree`), missing response assertions, and
