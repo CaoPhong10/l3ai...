@@ -1,0 +1,1166 @@
+{
+  "module": "P02_Few_Shot_Examples",
+  "holdout_set_version": "holdout-v1.0.0",
+  "holdout_size": 12,
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "generated_at_utc": "2026-12-28T01:36:17.033141+00:00",
+  "baseline_version": "v1_zero_shot",
+  "best_version": "v2_few_shot",
+  "delta_exact_match_vs_baseline": 0.25,
+  "delta_composite_vs_baseline": 0.0833,
+  "measurable_gain": true,
+  "evaluation_gateway_passed": true,
+  "versions": [
+    {
+      "version": "v1_zero_shot",
+      "description": "Zero-shot baseline (instructions + schema, 0 examples)",
+      "num_examples": 0,
+      "schema_valid_rate": 1.0,
+      "severity_accuracy": 0.8333,
+      "category_accuracy": 0.8333,
+      "team_accuracy": 1.0,
+      "needs_more_info_accuracy": 1.0,
+      "exact_match_rate": 0.75,
+      "composite_field_score": 0.9167,
+      "total_retries": 0,
+      "cases": [
+        {
+          "ticket_id": "BUG-H01",
+          "expected": {
+            "severity": "P0_critical",
+            "category": "security_auth",
+            "assigned_team": "platform_security",
+            "needs_more_info": false
+          },
+          "predicted": {
+            "ticket_id": "BUG-H01",
+            "severity": "P0_critical",
+            "category": "security_auth",
+            "assigned_team": "platform_security",
+            "needs_more_info": false,
+            "evidence_quote": "After an admin revokes a user session via /admin/sessions/revoke, calling POST /auth/refresh with the old refresh token still mints a brand new valid access token.",
+            "rationale": "A revoked session allows refresh tokens to bypass security checks and mint valid access tokens, posing a critical security vulnerability handled by platform security."
+          },
+          "schema_valid": true,
+          "scores": {
+            "severity_ok": true,
+            "category_ok": true,
+            "team_ok": true,
+            "needs_more_info_ok": true,
+            "exact_match": true,
+            "field_score": 1.0
+          },
+          "retries_used": 0,
+          "latency_ms": 1226.52
+        },
+        {
+          "ticket_id": "BUG-H02",
+          "expected": {
+            "severity": "P0_critical",
+            "category": "data_integrity",
+            "assigned_team": "payments_billing",
+            "needs_more_info": false
+          },
+          "predicted": {
+            "ticket_id": "BUG-H02",
+            "severity": "P0_critical",
+            "category": "data_integrity",
+            "assigned_team": "payments_billing",
+            "needs_more_info": false,
+            "evidence_quote": "Customers are charged twice on Stripe and two ledger rows are created.",
+            "rationale": "Duplicate charges impact customer finances and data integrity, requiring immediate attention from the payments and billing team."
+          },
+          "schema_valid": true,
+          "scores": {
+            "severity_ok": true,
+            "category_ok": true,
+            "team_ok": true,
+            "needs_more_info_ok": true,
+            "exact_match": true,
+            "field_score": 1.0
+          },
+          "retries_used": 0,
+          "latency_ms": 1228.01
+        },
+        {
+          "ticket_id": "BUG-H03",
+          "expected": {
+            "severity": "P1_high",
+            "category": "ui_ux",
+            "assigned_team": "frontend_web",
+            "needs_more_info": false
+          },
+          "predicted": {
+            "ticket_id": "BUG-H03",
+            "severity": "P2_medium",
+            "category": "functional_logic",
+            "assigned_team": "frontend_web",
+            "needs_more_info": false,
+            "evidence_quote": "Customers using macOS Safari 17.4 see a blank white area on /analytics/overview because ResizeObserver throws 'TypeError: undefined is not an object'.",
+            "rationale": "The bug specifically affects frontend dashboard rendering on Safari 17 due to a JS runtime error, which falls under functional_logic/frontend_web and P2_medium severity."
+          },
+          "schema_valid": true,
+          "scores": {
+            "severity_ok": false,
+            "category_ok": false,
+            "team_ok": true,
+            "needs_more_info_ok": true,
+            "exact_match": false,
+            "field_score": 0.5
+          },
+          "retries_used": 0,
+          "latency_ms": 1285.44
+        },
+        {
+          "ticket_id": "BUG-H04",
+          "expected": {
+            "severity": "P1_high",
+            "category": "performance_reliability",
+            "assigned_team": "core_backend",
+            "needs_more_info": false
+          },
+          "predicted": {
+            "ticket_id": "BUG-H04",
+            "severity": "P1_high",
+            "category": "performance_reliability",
+            "assigned_team": "core_backend",
+            "needs_more_info": false,
+            "evidence_quote": "Search API p99 latency spikes to 14 seconds during hourly index sync",
+            "rationale": "A p99 latency spike to 14 seconds causing mobile clients to time out during hourly index sync impacts system reliability and performance, falling under core_backend as a performance issue."
+          },
+          "schema_valid": true,
+          "scores": {
+            "severity_ok": true,
+            "category_ok": true,
+            "team_ok": true,
+            "needs_more_info_ok": true,
+            "exact_match": true,
+            "field_score": 1.0
+          },
+          "retries_used": 0,
+          "latency_ms": 1425.75
+        },
+        {
+          "ticket_id": "BUG-H05",
+          "expected": {
+            "severity": "P2_medium",
+            "category": "functional_logic",
+            "assigned_team": "payments_billing",
+            "needs_more_info": false
+          },
+          "predicted": {
+            "ticket_id": "BUG-H05",
+            "severity": "P3_low",
+            "category": "functional_logic",
+            "assigned_team": "payments_billing",
+            "needs_more_info": false,
+            "evidence_quote": "Monthly invoice PDFs display the invoice issued date in UTC rather than the workspace's configured timezone (e.g., Asia/Ho_Chi_Minh). Totals, tax calculations, and payment amounts are completely accurate.",
+            "rationale": "The bug relates to timezone display on invoice PDFs generated by payments and billing, but financial amounts remain accurate, making it low severity P3."
+          },
+          "schema_valid": true,
+          "scores": {
+            "severity_ok": false,
+            "category_ok": true,
+            "team_ok": true,
+            "needs_more_info_ok": true,
+            "exact_match": false,
+            "field_score": 0.75
+          },
+          "retries_used": 0,
+          "latency_ms": 1374.47
+        },
+        {
+          "ticket_id": "BUG-H06",
+          "expected": {
+            "severity": "P2_medium",
+            "category": "functional_logic",
+            "assigned_team": "core_backend",
+            "needs_more_info": false
+          },
+          "predicted": {
+            "ticket_id": "BUG-H06",
+            "severity": "P2_medium",
+            "category": "data_integrity",
+            "assigned_team": "core_backend",
+            "needs_more_info": false,
+            "evidence_quote": "When downloading customer addresses via /api/exports/customers.csv, US ZIP codes like '02138' are formatted without quotes so Excel opens them as '2138'.",
+            "rationale": "The bug causes incorrect data formatting during CSV export impacting US postal codes, which falls under data integrity handled by the core backend team."
+          },
+          "schema_valid": true,
+          "scores": {
+            "severity_ok": true,
+            "category_ok": false,
+            "team_ok": true,
+            "needs_more_info_ok": true,
+            "exact_match": false,
+            "field_score": 0.75
+          },
+          "retries_used": 0,
+          "latency_ms": 1397.28
+        },
+        {
+          "ticket_id": "BUG-H07",
+          "expected": {
+            "severity": "P3_low",
+            "category": "ui_ux",
+            "assigned_team": "frontend_web",
+            "needs_more_info": false
+          },
+          "predicted": {
+            "ticket_id": "BUG-H07",
+            "severity": "P3_low",
+            "category": "ui_ux",
+            "assigned_team": "frontend_web",
+            "needs_more_info": false,
+            "evidence_quote": "'Privcay Policy' is misspelled and sits 4px higher than 'Terms of Service'",
+            "rationale": "A minor UI alignment and typo issue in the footer does not affect core functionality and is handled by the frontend team as a low-severity UI/UX bug."
+          },
+          "schema_valid": true,
+          "scores": {
+            "severity_ok": true,
+            "category_ok": true,
+            "team_ok": true,
+            "needs_more_info_ok": true,
+            "exact_match": true,
+            "field_score": 1.0
+          },
+          "retries_used": 0,
+          "latency_ms": 1324.76
+        },
+        {
+          "ticket_id": "BUG-H08",
+          "expected": {
+            "severity": "P3_low",
+            "category": "insufficient_info",
+            "assigned_team": "triage_support",
+            "needs_more_info": true
+          },
+          "predicted": {
+            "ticket_id": "BUG-H08",
+            "severity": "P3_low",
+            "category": "insufficient_info",
+            "assigned_team": "triage_support",
+            "needs_more_info": true,
+            "evidence_quote": "something is not working right for me since this morning. It feels buggy and weird",
+            "rationale": "The bug report lacks any specific technical details, steps to reproduce, error messages, or affected components, making it impossible to diagnose without more information."
+          },
+          "schema_valid": true,
+          "scores": {
+            "severity_ok": true,
+            "category_ok": true,
+            "team_ok": true,
+            "needs_more_info_ok": true,
+            "exact_match": true,
+            "field_score": 1.0
+          },
+          "retries_used": 0,
+          "latency_ms": 2440.43
+        },
+        {
+          "ticket_id": "BUG-H09",
+          "expected": {
+            "severity": "P0_critical",
+            "category": "security_auth",
+            "assigned_team": "platform_security",
+            "needs_more_info": false
+          },
+          "predicted": {
+            "ticket_id": "BUG-H09",
+            "severity": "P0_critical",
+            "category": "security_auth",
+            "assigned_team": "platform_security",
+            "needs_more_info": false,
+            "evidence_quote": "Calling GET /api/files/10492 returns another organization's private contract PDF without checking workspace_id ownership (IDOR vulnerability).",
+            "rationale": "An Insecure Direct Object Reference (IDOR) vulnerability allowing cross-tenant data access to private files is a critical security issue handled by platform security."
+          },
+          "schema_valid": true,
+          "scores": {
+            "severity_ok": true,
+            "category_ok": true,
+            "team_ok": true,
+            "needs_more_info_ok": true,
+            "exact_match": true,
+            "field_score": 1.0
+          },
+          "retries_used": 0,
+          "latency_ms": 1452.13
+        },
+        {
+          "ticket_id": "BUG-H10",
+          "expected": {
+            "severity": "P1_high",
+            "category": "performance_reliability",
+            "assigned_team": "payments_billing",
+            "needs_more_info": false
+          },
+          "predicted": {
+            "ticket_id": "BUG-H10",
+            "severity": "P1_high",
+            "category": "performance_reliability",
+            "assigned_team": "payments_billing",
+            "needs_more_info": false,
+            "evidence_quote": "the billing-sync pod hits the 2GB memory limit and restarts, delaying seat-count updates",
+            "rationale": "The billing webhook worker OOM-crashes and restarts due to memory limits when handling large enterprise accounts, impacting billing synchronization performance and reliability under heavy loads."
+          },
+          "schema_valid": true,
+          "scores": {
+            "severity_ok": true,
+            "category_ok": true,
+            "team_ok": true,
+            "needs_more_info_ok": true,
+            "exact_match": true,
+            "field_score": 1.0
+          },
+          "retries_used": 0,
+          "latency_ms": 1840.62
+        },
+        {
+          "ticket_id": "BUG-H11",
+          "expected": {
+            "severity": "P3_low",
+            "category": "ui_ux",
+            "assigned_team": "frontend_web",
+            "needs_more_info": false
+          },
+          "predicted": {
+            "ticket_id": "BUG-H11",
+            "severity": "P3_low",
+            "category": "ui_ux",
+            "assigned_team": "frontend_web",
+            "needs_more_info": false,
+            "evidence_quote": "Dark mode tooltip text has slightly low contrast on Settings modal",
+            "rationale": "The issue describes a minor visual styling contrast problem in dark mode within the settings modal, which is a low severity UI/UX bug best handled by the frontend team."
+          },
+          "schema_valid": true,
+          "scores": {
+            "severity_ok": true,
+            "category_ok": true,
+            "team_ok": true,
+            "needs_more_info_ok": true,
+            "exact_match": true,
+            "field_score": 1.0
+          },
+          "retries_used": 0,
+          "latency_ms": 1383.02
+        },
+        {
+          "ticket_id": "BUG-H12",
+          "expected": {
+            "severity": "P3_low",
+            "category": "insufficient_info",
+            "assigned_team": "triage_support",
+            "needs_more_info": true
+          },
+          "predicted": {
+            "ticket_id": "BUG-H12",
+            "severity": "P3_low",
+            "category": "insufficient_info",
+            "assigned_team": "triage_support",
+            "needs_more_info": true,
+            "evidence_quote": "No browser info, screenshot, account email, error message, or order ID was provided.",
+            "rationale": "The bug report completely lacks actionable details or diagnostic data, requiring triage support to gather more information."
+          },
+          "schema_valid": true,
+          "scores": {
+            "severity_ok": true,
+            "category_ok": true,
+            "team_ok": true,
+            "needs_more_info_ok": true,
+            "exact_match": true,
+            "field_score": 1.0
+          },
+          "retries_used": 0,
+          "latency_ms": 6928.94
+        }
+      ]
+    },
+    {
+      "version": "v2_few_shot",
+      "description": "Explicit rubric + 4 diverse <example> blocks matching exact JSON schema",
+      "num_examples": 4,
+      "schema_valid_rate": 1.0,
+      "severity_accuracy": 1.0,
+      "category_accuracy": 1.0,
+      "team_accuracy": 1.0,
+      "needs_more_info_accuracy": 1.0,
+      "exact_match_rate": 1.0,
+      "composite_field_score": 1.0,
+      "total_retries": 0,
+      "cases": [
+        {
+          "ticket_id": "BUG-H01",
+          "expected": {
+            "severity": "P0_critical",
+            "category": "security_auth",
+            "assigned_team": "platform_security",
+            "needs_more_info": false
+          },
+          "predicted": {
+            "ticket_id": "BUG-H01",
+            "severity": "P0_critical",
+            "category": "security_auth",
+            "assigned_team": "platform_security",
+            "needs_more_info": false,
+            "evidence_quote": "calling POST /auth/refresh with the old refresh token still mints a brand new valid access token",
+            "rationale": "An authentication bypass where revoked sessions still issue valid tokens constitutes a critical security flaw affecting production auth, managed by platform_security."
+          },
+          "schema_valid": true,
+          "scores": {
+            "severity_ok": true,
+            "category_ok": true,
+            "team_ok": true,
+            "needs_more_info_ok": true,
+            "exact_match": true,
+            "field_score": 1.0
+          },
+          "retries_used": 0,
+          "latency_ms": 1520.19
+        },
+        {
+          "ticket_id": "BUG-H02",
+          "expected": {
+            "severity": "P0_critical",
+            "category": "data_integrity",
+            "assigned_team": "payments_billing",
+            "needs_more_info": false
+          },
+          "predicted": {
+            "ticket_id": "BUG-H02",
+            "severity": "P0_critical",
+            "category": "data_integrity",
+            "assigned_team": "payments_billing",
+            "needs_more_info": false,
+            "evidence_quote": "Customers are charged twice on Stripe and two ledger rows are created",
+            "rationale": "Duplicate customer payments and financial data corruption meet P0_critical data_integrity and payments_billing criteria."
+          },
+          "schema_valid": true,
+          "scores": {
+            "severity_ok": true,
+            "category_ok": true,
+            "team_ok": true,
+            "needs_more_info_ok": true,
+            "exact_match": true,
+            "field_score": 1.0
+          },
+          "retries_used": 0,
+          "latency_ms": 1234.72
+        },
+        {
+          "ticket_id": "BUG-H03",
+          "expected": {
+            "severity": "P1_high",
+            "category": "ui_ux",
+            "assigned_team": "frontend_web",
+            "needs_more_info": false
+          },
+          "predicted": {
+            "ticket_id": "BUG-H03",
+            "severity": "P1_high",
+            "category": "ui_ux",
+            "assigned_team": "frontend_web",
+            "needs_more_info": false,
+            "evidence_quote": "Customers using macOS Safari 17.4 see a blank white area on /analytics/overview because `ResizeObserver` throws 'TypeError: undefined is not an object'",
+            "rationale": "Core analytics dashboard charts break for a specific browser tier (Safari 17) without total system outage, qualifying as P1_high ui_ux for frontend_web."
+          },
+          "schema_valid": true,
+          "scores": {
+            "severity_ok": true,
+            "category_ok": true,
+            "team_ok": true,
+            "needs_more_info_ok": true,
+            "exact_match": true,
+            "field_score": 1.0
+          },
+          "retries_used": 0,
+          "latency_ms": 1561.2
+        },
+        {
+          "ticket_id": "BUG-H04",
+          "expected": {
+            "severity": "P1_high",
+            "category": "performance_reliability",
+            "assigned_team": "core_backend",
+            "needs_more_info": false
+          },
+          "predicted": {
+            "ticket_id": "BUG-H04",
+            "severity": "P1_high",
+            "category": "performance_reliability",
+            "assigned_team": "core_backend",
+            "needs_more_info": false,
+            "evidence_quote": "GET /v1/search p99 jumps from 180ms to 14.2s for ~8 minutes, causing mobile clients to time out",
+            "rationale": "Severe latency and intermittent timeouts affecting mobile users during index sync maps to P1_high performance_reliability for core_backend."
+          },
+          "schema_valid": true,
+          "scores": {
+            "severity_ok": true,
+            "category_ok": true,
+            "team_ok": true,
+            "needs_more_info_ok": true,
+            "exact_match": true,
+            "field_score": 1.0
+          },
+          "retries_used": 0,
+          "latency_ms": 1198.53
+        },
+        {
+          "ticket_id": "BUG-H05",
+          "expected": {
+            "severity": "P2_medium",
+            "category": "functional_logic",
+            "assigned_team": "payments_billing",
+            "needs_more_info": false
+          },
+          "predicted": {
+            "ticket_id": "BUG-H05",
+            "severity": "P2_medium",
+            "category": "functional_logic",
+            "assigned_team": "payments_billing",
+            "needs_more_info": false,
+            "evidence_quote": "Monthly invoice PDFs display the invoice issued date in UTC rather than the workspace's configured timezone",
+            "rationale": "Non-blocking formatting bug on invoices without data loss or financial inaccuracy maps to P2_medium functional_logic for payments_billing."
+          },
+          "schema_valid": true,
+          "scores": {
+            "severity_ok": true,
+            "category_ok": true,
+            "team_ok": true,
+            "needs_more_info_ok": true,
+            "exact_match": true,
+            "field_score": 1.0
+          },
+          "retries_used": 0,
+          "latency_ms": 1258.2
+        },
+        {
+          "ticket_id": "BUG-H06",
+          "expected": {
+            "severity": "P2_medium",
+            "category": "functional_logic",
+            "assigned_team": "core_backend",
+            "needs_more_info": false
+          },
+          "predicted": {
+            "ticket_id": "BUG-H06",
+            "severity": "P2_medium",
+            "category": "functional_logic",
+            "assigned_team": "core_backend",
+            "needs_more_info": false,
+            "evidence_quote": "US ZIP codes like '02138' are formatted without quotes so Excel opens them as '2138'. Database records remain intact.",
+            "rationale": "Non-blocking formatting bug in the CSV export without data loss (database records remain intact) maps to P2_medium functional_logic for core_backend."
+          },
+          "schema_valid": true,
+          "scores": {
+            "severity_ok": true,
+            "category_ok": true,
+            "team_ok": true,
+            "needs_more_info_ok": true,
+            "exact_match": true,
+            "field_score": 1.0
+          },
+          "retries_used": 0,
+          "latency_ms": 1543.97
+        },
+        {
+          "ticket_id": "BUG-H07",
+          "expected": {
+            "severity": "P3_low",
+            "category": "ui_ux",
+            "assigned_team": "frontend_web",
+            "needs_more_info": false
+          },
+          "predicted": {
+            "ticket_id": "BUG-H07",
+            "severity": "P3_low",
+            "category": "ui_ux",
+            "assigned_team": "frontend_web",
+            "needs_more_info": false,
+            "evidence_quote": "'Privcay Policy' is misspelled and sits 4px higher than 'Terms of Service'",
+            "rationale": "Cosmetic typo and minor UI misalignment without functional blockage classifies as P3_low ui_ux for frontend_web."
+          },
+          "schema_valid": true,
+          "scores": {
+            "severity_ok": true,
+            "category_ok": true,
+            "team_ok": true,
+            "needs_more_info_ok": true,
+            "exact_match": true,
+            "field_score": 1.0
+          },
+          "retries_used": 0,
+          "latency_ms": 1395.38
+        },
+        {
+          "ticket_id": "BUG-H08",
+          "expected": {
+            "severity": "P3_low",
+            "category": "insufficient_info",
+            "assigned_team": "triage_support",
+            "needs_more_info": true
+          },
+          "predicted": {
+            "ticket_id": "BUG-H08",
+            "severity": "P3_low",
+            "category": "insufficient_info",
+            "assigned_team": "triage_support",
+            "needs_more_info": true,
+            "evidence_quote": "something is not working right for me since this morning. It feels buggy and weird",
+            "rationale": "Lacks specific reproduction steps or error information; policy dictates assigning insufficient_info with P3_low and triage_support."
+          },
+          "schema_valid": true,
+          "scores": {
+            "severity_ok": true,
+            "category_ok": true,
+            "team_ok": true,
+            "needs_more_info_ok": true,
+            "exact_match": true,
+            "field_score": 1.0
+          },
+          "retries_used": 0,
+          "latency_ms": 1331.77
+        },
+        {
+          "ticket_id": "BUG-H09",
+          "expected": {
+            "severity": "P0_critical",
+            "category": "security_auth",
+            "assigned_team": "platform_security",
+            "needs_more_info": false
+          },
+          "predicted": {
+            "ticket_id": "BUG-H09",
+            "severity": "P0_critical",
+            "category": "security_auth",
+            "assigned_team": "platform_security",
+            "needs_more_info": false,
+            "evidence_quote": "Calling GET /api/files/10492 returns another organization's private contract PDF without checking workspace_id ownership (IDOR vulnerability)",
+            "rationale": "Active production security authorization bypass (IDOR) allows cross-tenant data access, satisfying P0_critical security_auth criteria owned by platform_security."
+          },
+          "schema_valid": true,
+          "scores": {
+            "severity_ok": true,
+            "category_ok": true,
+            "team_ok": true,
+            "needs_more_info_ok": true,
+            "exact_match": true,
+            "field_score": 1.0
+          },
+          "retries_used": 0,
+          "latency_ms": 1447.74
+        },
+        {
+          "ticket_id": "BUG-H10",
+          "expected": {
+            "severity": "P1_high",
+            "category": "performance_reliability",
+            "assigned_team": "payments_billing",
+            "needs_more_info": false
+          },
+          "predicted": {
+            "ticket_id": "BUG-H10",
+            "severity": "P1_high",
+            "category": "performance_reliability",
+            "assigned_team": "payments_billing",
+            "needs_more_info": false,
+            "evidence_quote": "the billing-sync pod hits the 2GB memory limit and restarts, delaying seat-count updates for ~20 minutes",
+            "rationale": "Severe OOM crashes affecting core billing renewals for enterprise accounts with recovery via retries fits P1_high performance_reliability for payments_billing."
+          },
+          "schema_valid": true,
+          "scores": {
+            "severity_ok": true,
+            "category_ok": true,
+            "team_ok": true,
+            "needs_more_info_ok": true,
+            "exact_match": true,
+            "field_score": 1.0
+          },
+          "retries_used": 0,
+          "latency_ms": 1310.86
+        },
+        {
+          "ticket_id": "BUG-H11",
+          "expected": {
+            "severity": "P3_low",
+            "category": "ui_ux",
+            "assigned_team": "frontend_web",
+            "needs_more_info": false
+          },
+          "predicted": {
+            "ticket_id": "BUG-H11",
+            "severity": "P3_low",
+            "category": "ui_ux",
+            "assigned_team": "frontend_web",
+            "needs_more_info": false,
+            "evidence_quote": "Dark mode tooltip text has slightly low contrast on Settings modal",
+            "rationale": "Cosmetic UI contrast issue that remains readable is a P3_low ui_ux bug owned by frontend_web."
+          },
+          "schema_valid": true,
+          "scores": {
+            "severity_ok": true,
+            "category_ok": true,
+            "team_ok": true,
+            "needs_more_info_ok": true,
+            "exact_match": true,
+            "field_score": 1.0
+          },
+          "retries_used": 0,
+          "latency_ms": 1236.44
+        },
+        {
+          "ticket_id": "BUG-H12",
+          "expected": {
+            "severity": "P3_low",
+            "category": "insufficient_info",
+            "assigned_team": "triage_support",
+            "needs_more_info": true
+          },
+          "predicted": {
+            "ticket_id": "BUG-H12",
+            "severity": "P3_low",
+            "category": "insufficient_info",
+            "assigned_team": "triage_support",
+            "needs_more_info": true,
+            "evidence_quote": "No browser info, screenshot, account email, error message, or order ID was provided.",
+            "rationale": "Vague report lacking reproduction details or actionable diagnostics must be classified as insufficient_info and routed to triage_support with needs_more_info set to true."
+          },
+          "schema_valid": true,
+          "scores": {
+            "severity_ok": true,
+            "category_ok": true,
+            "team_ok": true,
+            "needs_more_info_ok": true,
+            "exact_match": true,
+            "field_score": 1.0
+          },
+          "retries_used": 0,
+          "latency_ms": 1515.67
+        }
+      ]
+    },
+    {
+      "version": "v3_few_shot_cot",
+      "description": "5 diverse <example> blocks + explicit step-by-step reasoning_steps",
+      "num_examples": 5,
+      "schema_valid_rate": 1.0,
+      "severity_accuracy": 1.0,
+      "category_accuracy": 1.0,
+      "team_accuracy": 1.0,
+      "needs_more_info_accuracy": 1.0,
+      "exact_match_rate": 1.0,
+      "composite_field_score": 1.0,
+      "total_retries": 0,
+      "cases": [
+        {
+          "ticket_id": "BUG-H01",
+          "expected": {
+            "severity": "P0_critical",
+            "category": "security_auth",
+            "assigned_team": "platform_security",
+            "needs_more_info": false
+          },
+          "predicted": {
+            "ticket_id": "BUG-H01",
+            "severity": "P0_critical",
+            "category": "security_auth",
+            "assigned_team": "platform_security",
+            "needs_more_info": false,
+            "evidence_quote": "calling POST /auth/refresh with the old refresh token still mints a brand new valid access token",
+            "rationale": "Revoked session tokens successfully generating new access tokens is a critical authentication bypass in production, handled by platform_security.",
+            "reasoning_steps": [
+              "1. Repro completeness: clear endpoint (POST /auth/refresh), admin revocation action, and security failure -> sufficient info.",
+              "2. Risk & blast radius: production session revocation bypass affecting all tenants -> P0_critical.",
+              "3. Routing: authentication and session handling flaw -> category=security_auth, assigned_team=platform_security."
+            ]
+          },
+          "schema_valid": true,
+          "scores": {
+            "severity_ok": true,
+            "category_ok": true,
+            "team_ok": true,
+            "needs_more_info_ok": true,
+            "exact_match": true,
+            "field_score": 1.0
+          },
+          "retries_used": 0,
+          "latency_ms": 1701.71
+        },
+        {
+          "ticket_id": "BUG-H02",
+          "expected": {
+            "severity": "P0_critical",
+            "category": "data_integrity",
+            "assigned_team": "payments_billing",
+            "needs_more_info": false
+          },
+          "predicted": {
+            "ticket_id": "BUG-H02",
+            "severity": "P0_critical",
+            "category": "data_integrity",
+            "assigned_team": "payments_billing",
+            "needs_more_info": false,
+            "evidence_quote": "Customers are charged twice on Stripe and two ledger rows are created",
+            "rationale": "Double charging customers and duplicating ledger rows due to missing idempotency keys is a severe financial and data integrity issue owned by payments_billing.",
+            "reasoning_steps": [
+              "1. Repro completeness: precise flow (/checkout/confirm), trigger action (double-clicking 'Pay Now'), and API mechanism (POST /v1/charges without idempotency key) -> sufficient info.",
+              "2. Risk & blast radius: real financial loss and duplicate ledger creation for customers -> P0_critical.",
+              "3. Routing: billing/checkout charging bug -> category=data_integrity, assigned_team=payments_billing."
+            ]
+          },
+          "schema_valid": true,
+          "scores": {
+            "severity_ok": true,
+            "category_ok": true,
+            "team_ok": true,
+            "needs_more_info_ok": true,
+            "exact_match": true,
+            "field_score": 1.0
+          },
+          "retries_used": 0,
+          "latency_ms": 1953.31
+        },
+        {
+          "ticket_id": "BUG-H03",
+          "expected": {
+            "severity": "P1_high",
+            "category": "ui_ux",
+            "assigned_team": "frontend_web",
+            "needs_more_info": false
+          },
+          "predicted": {
+            "ticket_id": "BUG-H03",
+            "severity": "P1_high",
+            "category": "ui_ux",
+            "assigned_team": "frontend_web",
+            "needs_more_info": false,
+            "evidence_quote": "Customers using macOS Safari 17.4 see a blank white area on /analytics/overview because `ResizeObserver` throws 'TypeError: undefined is not an object'",
+            "rationale": "Core analytics dashboard rendering completely fails for Safari 17 users due to a client-side JS error, making it P1_high ui_ux for frontend_web.",
+            "reasoning_steps": [
+              "1. Repro completeness: clear browser version, page route (/analytics/overview), and specific JavaScript error -> sufficient info.",
+              "2. Risk & blast radius: major analytics dashboard feature completely broken for Safari users while other browsers work -> P1_high.",
+              "3. Routing: browser-specific client rendering failure -> category=ui_ux, assigned_team=frontend_web."
+            ]
+          },
+          "schema_valid": true,
+          "scores": {
+            "severity_ok": true,
+            "category_ok": true,
+            "team_ok": true,
+            "needs_more_info_ok": true,
+            "exact_match": true,
+            "field_score": 1.0
+          },
+          "retries_used": 0,
+          "latency_ms": 1714.54
+        },
+        {
+          "ticket_id": "BUG-H04",
+          "expected": {
+            "severity": "P1_high",
+            "category": "performance_reliability",
+            "assigned_team": "core_backend",
+            "needs_more_info": false
+          },
+          "predicted": {
+            "ticket_id": "BUG-H04",
+            "severity": "P1_high",
+            "category": "performance_reliability",
+            "assigned_team": "core_backend",
+            "needs_more_info": false,
+            "evidence_quote": "GET /v1/search p99 jumps from 180ms to 14.2s for ~8 minutes, causing mobile clients to time out",
+            "rationale": "Severe hourly performance degradation causing client timeouts maps to P1_high performance_reliability for core_backend.",
+            "reasoning_steps": [
+              "1. Repro completeness: clear trigger (hourly index sync cron), affected endpoint (/v1/search), duration (~8 minutes), and exact symptom -> sufficient info.",
+              "2. Risk & blast radius: severe recurring performance spike causing mobile client timeouts for all users during the sync window -> P1_high.",
+              "3. Routing: backend search API performance and sync cron issue -> category=performance_reliability, assigned_team=core_backend."
+            ]
+          },
+          "schema_valid": true,
+          "scores": {
+            "severity_ok": true,
+            "category_ok": true,
+            "team_ok": true,
+            "needs_more_info_ok": true,
+            "exact_match": true,
+            "field_score": 1.0
+          },
+          "retries_used": 0,
+          "latency_ms": 42464.11
+        },
+        {
+          "ticket_id": "BUG-H05",
+          "expected": {
+            "severity": "P2_medium",
+            "category": "functional_logic",
+            "assigned_team": "payments_billing",
+            "needs_more_info": false
+          },
+          "predicted": {
+            "ticket_id": "BUG-H05",
+            "severity": "P2_medium",
+            "category": "functional_logic",
+            "assigned_team": "payments_billing",
+            "needs_more_info": false,
+            "evidence_quote": "Monthly invoice PDFs display the invoice issued date in UTC rather than the workspace's configured timezone",
+            "rationale": "Billing display formatting error affecting timezones while financial calculations remain accurate maps to P2_medium functional_logic for payments_billing.",
+            "reasoning_steps": [
+              "1. Repro completeness: clear description of invoice timezone rendering mismatch on PDFs -> sufficient info.",
+              "2. Risk & blast radius: formatting/display issue on invoices with accurate totals and no data corruption or financial loss -> P2_medium.",
+              "3. Routing: billing document generation -> category=functional_logic, assigned_team=payments_billing."
+            ]
+          },
+          "schema_valid": true,
+          "scores": {
+            "severity_ok": true,
+            "category_ok": true,
+            "team_ok": true,
+            "needs_more_info_ok": true,
+            "exact_match": true,
+            "field_score": 1.0
+          },
+          "retries_used": 0,
+          "latency_ms": 3505.66
+        },
+        {
+          "ticket_id": "BUG-H06",
+          "expected": {
+            "severity": "P2_medium",
+            "category": "functional_logic",
+            "assigned_team": "core_backend",
+            "needs_more_info": false
+          },
+          "predicted": {
+            "ticket_id": "BUG-H06",
+            "severity": "P2_medium",
+            "category": "functional_logic",
+            "assigned_team": "core_backend",
+            "needs_more_info": false,
+            "evidence_quote": "US ZIP codes like '02138' are formatted without quotes so Excel opens them as '2138'. Database records remain intact.",
+            "rationale": "Export formatting issue affecting data presentation in external tools without database corruption or data loss maps to P2_medium functional_logic for core_backend.",
+            "reasoning_steps": [
+              "1. Repro completeness: clear endpoint (/api/exports/customers.csv) and expected vs actual behavior -> sufficient info.",
+              "2. Risk & blast radius: non-blocking export formatting bug with database records remaining intact -> P2_medium.",
+              "3. Routing: backend export logic and formatting bug -> category=functional_logic, assigned_team=core_backend."
+            ]
+          },
+          "schema_valid": true,
+          "scores": {
+            "severity_ok": true,
+            "category_ok": true,
+            "team_ok": true,
+            "needs_more_info_ok": true,
+            "exact_match": true,
+            "field_score": 1.0
+          },
+          "retries_used": 0,
+          "latency_ms": 3494.96
+        },
+        {
+          "ticket_id": "BUG-H07",
+          "expected": {
+            "severity": "P3_low",
+            "category": "ui_ux",
+            "assigned_team": "frontend_web",
+            "needs_more_info": false
+          },
+          "predicted": {
+            "ticket_id": "BUG-H07",
+            "severity": "P3_low",
+            "category": "ui_ux",
+            "assigned_team": "frontend_web",
+            "needs_more_info": false,
+            "evidence_quote": "'Privcay Policy' is misspelled and sits 4px higher than 'Terms of Service'",
+            "rationale": "Minor cosmetic layout and typo bug with zero functional or financial impact maps to P3_low ui_ux for frontend_web.",
+            "reasoning_steps": [
+              "1. Repro completeness: clear location (/help), exact typo, and specific visual misalignment at 1440px -> sufficient info.",
+              "2. Risk & blast radius: minor cosmetic flaw with no system outage, security risk, or data loss -> P3_low.",
+              "3. Routing: frontend visual and copy bug -> category=ui_ux, assigned_team=frontend_web."
+            ]
+          },
+          "schema_valid": true,
+          "scores": {
+            "severity_ok": true,
+            "category_ok": true,
+            "team_ok": true,
+            "needs_more_info_ok": true,
+            "exact_match": true,
+            "field_score": 1.0
+          },
+          "retries_used": 0,
+          "latency_ms": 2685.25
+        },
+        {
+          "ticket_id": "BUG-H08",
+          "expected": {
+            "severity": "P3_low",
+            "category": "insufficient_info",
+            "assigned_team": "triage_support",
+            "needs_more_info": true
+          },
+          "predicted": {
+            "ticket_id": "BUG-H08",
+            "severity": "P3_low",
+            "category": "insufficient_info",
+            "assigned_team": "triage_support",
+            "needs_more_info": true,
+            "evidence_quote": "something is not working right for me since this morning. It feels buggy and weird",
+            "rationale": "Lacks reproduction steps, error logs, or feature details; classifies as P3_low insufficient_info for triage_support.",
+            "reasoning_steps": [
+              "1. Repro completeness: no specific feature, URL, error, or reproduction steps provided -> insufficient_info (needs_more_info=true).",
+              "2. Risk & blast radius: vague and unconfirmed report without impact details cannot be prioritized above P3_low.",
+              "3. Routing: unactionable ticket assigned to triage_support for further customer clarification."
+            ]
+          },
+          "schema_valid": true,
+          "scores": {
+            "severity_ok": true,
+            "category_ok": true,
+            "team_ok": true,
+            "needs_more_info_ok": true,
+            "exact_match": true,
+            "field_score": 1.0
+          },
+          "retries_used": 0,
+          "latency_ms": 2520.96
+        },
+        {
+          "ticket_id": "BUG-H09",
+          "expected": {
+            "severity": "P0_critical",
+            "category": "security_auth",
+            "assigned_team": "platform_security",
+            "needs_more_info": false
+          },
+          "predicted": {
+            "ticket_id": "BUG-H09",
+            "severity": "P0_critical",
+            "category": "security_auth",
+            "assigned_team": "platform_security",
+            "needs_more_info": false,
+            "evidence_quote": "Calling GET /api/files/10492 returns another organization's private contract PDF without checking workspace_id ownership",
+            "rationale": "Insecure Direct Object Reference (IDOR) leaking private cross-tenant data in production represents a severe security breach, categorized as P0_critical security_auth for platform_security.",
+            "reasoning_steps": [
+              "1. Repro completeness: clear vulnerable endpoint (/api/files/10492) and missing check (workspace_id ownership) provided -> sufficient info.",
+              "2. Risk & blast radius: cross-tenant data leakage / IDOR vulnerability affecting confidential documents in production -> P0_critical.",
+              "3. Routing: security/authorization flaw -> category=security_auth, assigned_team=platform_security."
+            ]
+          },
+          "schema_valid": true,
+          "scores": {
+            "severity_ok": true,
+            "category_ok": true,
+            "team_ok": true,
+            "needs_more_info_ok": true,
+            "exact_match": true,
+            "field_score": 1.0
+          },
+          "retries_used": 0,
+          "latency_ms": 1736.93
+        },
+        {
+          "ticket_id": "BUG-H10",
+          "expected": {
+            "severity": "P1_high",
+            "category": "performance_reliability",
+            "assigned_team": "payments_billing",
+            "needs_more_info": false
+          },
+          "predicted": {
+            "ticket_id": "BUG-H10",
+            "severity": "P1_high",
+            "category": "performance_reliability",
+            "assigned_team": "payments_billing",
+            "needs_more_info": false,
+            "evidence_quote": "billing-sync pod hits the 2GB memory limit and restarts, delaying seat-count updates for ~20 minutes",
+            "rationale": "Resource exhaustion and pod crashes causing temporary delays in enterprise renewals maps to P1_high performance_reliability for payments_billing.",
+            "reasoning_steps": [
+              "1. Repro completeness: clear failure mode (OOM-crash), threshold (>500 seats), and impact -> sufficient info.",
+              "2. Risk & blast radius: container crashes and delayed billing sync for enterprise accounts without permanent data loss -> P1_high.",
+              "3. Routing: billing synchronization worker failure -> category=performance_reliability, assigned_team=payments_billing."
+            ]
+          },
+          "schema_valid": true,
+          "scores": {
+            "severity_ok": true,
+            "category_ok": true,
+            "team_ok": true,
+            "needs_more_info_ok": true,
+            "exact_match": true,
+            "field_score": 1.0
+          },
+          "retries_used": 0,
+          "latency_ms": 3476.1
+        },
+        {
+          "ticket_id": "BUG-H11",
+          "expected": {
+            "severity": "P3_low",
+            "category": "ui_ux",
+            "assigned_team": "frontend_web",
+            "needs_more_info": false
+          },
+          "predicted": {
+            "ticket_id": "BUG-H11",
+            "severity": "P3_low",
+            "category": "ui_ux",
+            "assigned_team": "frontend_web",
+            "needs_more_info": false,
+            "evidence_quote": "uses #555 text on #333 background, making it slightly dim though still readable",
+            "rationale": "Minor cosmetic contrast issue that remains readable without breaking core functionality, mapping to P3_low ui_ux for frontend_web.",
+            "reasoning_steps": [
+              "1. Repro completeness: clear location (/settings), component (tooltip), and exact colors -> sufficient info.",
+              "2. Risk & blast radius: minor cosmetic contrast issue where text remains readable, no functionality broken -> P3_low.",
+              "3. Routing: frontend UI styling bug -> category=ui_ux, assigned_team=frontend_web."
+            ]
+          },
+          "schema_valid": true,
+          "scores": {
+            "severity_ok": true,
+            "category_ok": true,
+            "team_ok": true,
+            "needs_more_info_ok": true,
+            "exact_match": true,
+            "field_score": 1.0
+          },
+          "retries_used": 0,
+          "latency_ms": 1957.33
+        },
+        {
+          "ticket_id": "BUG-H12",
+          "expected": {
+            "severity": "P3_low",
+            "category": "insufficient_info",
+            "assigned_team": "triage_support",
+            "needs_more_info": true
+          },
+          "predicted": {
+            "ticket_id": "BUG-H12",
+            "severity": "P3_low",
+            "category": "insufficient_info",
+            "assigned_team": "triage_support",
+            "needs_more_info": true,
+            "evidence_quote": "No browser info, screenshot, account email, error message, or order ID was provided",
+            "rationale": "Vague report lacking repro steps, order ID, or account details cannot be investigated, requiring triage_support and needs_more_info=true.",
+            "reasoning_steps": [
+              "1. Repro completeness: missing all required context (no browser info, error message, or order ID) -> insufficient_info (needs_more_info=true).",
+              "2. Risk & blast radius: unconfirmed and unactionable report defaults to P3_low severity.",
+              "3. Routing: routes to triage_support for customer follow-up."
+            ]
+          },
+          "schema_valid": true,
+          "scores": {
+            "severity_ok": true,
+            "category_ok": true,
+            "team_ok": true,
+            "needs_more_info_ok": true,
+            "exact_match": true,
+            "field_score": 1.0
+          },
+          "retries_used": 0,
+          "latency_ms": 1616.85
+        }
+      ]
+    }
+  ]
+}
