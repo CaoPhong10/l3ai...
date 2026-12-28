@@ -1,14 +1,17 @@
-"""Unified CLI entrypoint to run P01, P02, P03 evaluations and verify the Prompting Gateway.
+"""Unified CLI entrypoint to run Prompting (P01-P03) and Agent Skills (S01, S03-S06) evaluations.
 
 Usage:
-    # Dry-run offline (verifies pipeline, schemas, validators, and report generation):
-    python run_all.py --mode mock
+    # Offline deterministic verification across all modules:
+    python run_all.py --task all --mode mock
 
-    # Real LLM run (after copying .env.example -> .env and setting your API key):
-    python run_all.py --mode real
-    python run_all.py --task p01 --mode real
-    python run_all.py --task p02 --mode real
-    python run_all.py --task p03 --mode real
+    # Real LLM runs (configured via .env):
+    python run_all.py --task prompting --mode real
+    python run_all.py --task skills --mode real
+    python run_all.py --task s01 --mode real
+    python run_all.py --task s03 --mode real
+    python run_all.py --task s04 --mode real
+    python run_all.py --task s05 --mode real
+    python run_all.py --task s06 --mode real
 """
 
 from __future__ import annotations
@@ -19,17 +22,22 @@ import sys
 from src.p01_instruction_design.run_p01 import main as run_p01
 from src.p02_few_shot.run_p02 import main as run_p02
 from src.p03_prompt_robustness.run_p03 import main as run_p03
+from src.skills_eval.eval_s01 import main as run_s01
+from src.skills_eval.eval_s03 import main as run_s03
+from src.skills_eval.eval_s04 import main as run_s04
+from src.skills_eval.eval_s05 import main as run_s05
+from src.skills_eval.eval_s06 import main as run_s06
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Run L3AI Prompting Module evaluations (P01, P02, P03)."
+        description="Run L3AI Prompting (P01-P03) and Agent Skills (S01, S03-S06) evaluations."
     )
     parser.add_argument(
         "--task",
-        choices=["all", "p01", "p02", "p03"],
+        choices=["all", "prompting", "skills", "p01", "p02", "p03", "s01", "s03", "s04", "s05", "s06"],
         default="all",
-        help="Which task to execute (default: all).",
+        help="Which module or checkpoint to execute.",
     )
     parser.add_argument(
         "--mode",
@@ -40,8 +48,10 @@ def main() -> int:
     args = parser.parse_args()
 
     all_passed = True
+    run_p = args.task in ("all", "prompting")
+    run_s = args.task in ("all", "skills")
 
-    if args.task in ("all", "p01"):
+    if run_p or args.task == "p01":
         p01 = run_p01(mode=args.mode)
         gate = p01["evaluation_gateway_passed"]
         all_passed = all_passed and gate
@@ -53,7 +63,7 @@ def main() -> int:
             f"Gateway: {'PASS' if gate else 'FAIL'}"
         )
 
-    if args.task in ("all", "p02"):
+    if run_p or args.task == "p02":
         p02 = run_p02(mode=args.mode)
         gate = p02["evaluation_gateway_passed"]
         all_passed = all_passed and gate
@@ -64,7 +74,7 @@ def main() -> int:
             f"Gateway: {'PASS' if gate else 'FAIL'}"
         )
 
-    if args.task in ("all", "p03"):
+    if run_p or args.task == "p03":
         p03 = run_p03(mode=args.mode)
         gate = p03["evaluation_gateway_passed"]
         all_passed = all_passed and gate
@@ -75,7 +85,61 @@ def main() -> int:
             f"Gateway: {'PASS' if gate else 'FAIL'}"
         )
 
-    print("\nReports written to: reports/ (p01_report.md, p02_report.md, p03_report.md + JSON traces)")
+    if run_s or args.task == "s01":
+        s01 = run_s01(mode=args.mode)
+        gate = s01["evaluation_gateway_passed"]
+        all_passed = all_passed and gate
+        print(
+            f"[S01] Skills Valid: {s01['skills_discovered']}/5 | "
+            f"Router Selected: {s01['tier1_router_decision']['selected_skill'] if s01['tier1_router_decision'] else 'NONE'} | "
+            f"Gateway: {'PASS' if gate else 'FAIL'}"
+        )
+
+    if run_s or args.task == "s03":
+        s03 = run_s03(mode=args.mode)
+        gate = s03["evaluation_gateway_passed"]
+        all_passed = all_passed and gate
+        print(
+            f"[S03] Baseline: {s03['baseline_accuracy']*100:.1f}% -> "
+            f"With Skill: {s03['after_skill_accuracy']*100:.1f}% ({s03['accuracy_gain']*100:+.1f}%) | "
+            f"Trigger Acc: {s03['trigger_accuracy']*100:.1f}% | "
+            f"Gateway: {'PASS' if gate else 'FAIL'}"
+        )
+
+    if run_s or args.task == "s04":
+        s04 = run_s04(mode=args.mode)
+        gate = s04["evaluation_gateway_passed"]
+        all_passed = all_passed and gate
+        m1, m2 = s04["v1_metrics"], s04["v2_metrics"]
+        print(
+            f"[S04] V1 Silence: {m1['non_target_silence_rate']*100:.1f}% -> "
+            f"V2 Silence: {m2['non_target_silence_rate']*100:.1f}% | "
+            f"V2 Recall: {m2['recall']*100:.1f}% | "
+            f"Gateway: {'PASS' if gate else 'FAIL'}"
+        )
+
+    if run_s or args.task == "s05":
+        s05 = run_s05(mode=args.mode)
+        gate = s05["evaluation_gateway_passed"]
+        all_passed = all_passed and gate
+        passed_checks = sum(1 for v in s05["checks"].values() if v)
+        print(
+            f"[S05] Runtime & Permission Checks: {passed_checks}/{len(s05['checks'])} | "
+            f"Gateway: {'PASS' if gate else 'FAIL'}"
+        )
+
+    if run_s or args.task == "s06":
+        s06 = run_s06(mode=args.mode)
+        gate = s06["evaluation_gateway_passed"]
+        all_passed = all_passed and gate
+        corr = s06["self_correction_loop_run"]
+        print(
+            f"[S06] Self-Correction Loop: {'PASS' if corr['final_passed'] else 'FAIL'} "
+            f"(repaired in {corr['fix_iterations_used']}/{s06['max_fix_iterations_cap']} iterations) | "
+            f"Gateway: {'PASS' if gate else 'FAIL'}"
+        )
+
+    print("\nReports written to: reports/")
     return 0 if all_passed else 1
 
 

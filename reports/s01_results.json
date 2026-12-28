@@ -1,0 +1,138 @@
+{
+  "module": "S01_Agent_Skill_Anatomy",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "generated_at_utc": "2026-12-28T02:11:17.006856+00:00",
+  "skills_discovered": 5,
+  "all_anatomy_valid": true,
+  "anatomy_checks": [
+    {
+      "name": "jmeter-jmx-auditor",
+      "folder_matches_name": true,
+      "valid": true,
+      "has_scripts": true,
+      "has_references": false,
+      "has_examples": true,
+      "errors": []
+    },
+    {
+      "name": "pytest-unit-generator",
+      "folder_matches_name": true,
+      "valid": true,
+      "has_scripts": true,
+      "has_references": false,
+      "has_examples": true,
+      "errors": []
+    },
+    {
+      "name": "python-code-review",
+      "folder_matches_name": true,
+      "valid": true,
+      "has_scripts": true,
+      "has_references": true,
+      "has_examples": true,
+      "errors": []
+    },
+    {
+      "name": "safe-service-deploy",
+      "folder_matches_name": true,
+      "valid": true,
+      "has_scripts": true,
+      "has_references": true,
+      "has_examples": false,
+      "errors": []
+    },
+    {
+      "name": "sqlite-schema-migrator",
+      "folder_matches_name": true,
+      "valid": true,
+      "has_scripts": true,
+      "has_references": true,
+      "has_examples": false,
+      "errors": []
+    }
+  ],
+  "user_request": "Hãy review kỹ file Python `.agents/skills/python-code-review/examples/sample_buggy_pr.py` về bảo mật, lỗi logic và độ tin cậy trước khi merge PR.",
+  "tier1_router_decision": {
+    "selected_skill": "python-code-review",
+    "reason": "The user explicitly asks to review a Python source file for security, logic errors, and reliability before merging a PR."
+  },
+  "correct_skill_triggered": true,
+  "static_scan_output": {
+    "file": "D:\\Projects\\L3AI\\.agents\\skills\\python-code-review\\examples\\sample_buggy_pr.py",
+    "syntax_valid": true,
+    "finding_count": 4,
+    "findings": [
+      {
+        "line": 6,
+        "severity": "BLOCKER",
+        "rule": "hardcoded-secret",
+        "message": "Potential hardcoded credential/secret assigned in source code."
+      },
+      {
+        "line": 9,
+        "severity": "MAJOR",
+        "rule": "mutable-default-arg",
+        "message": "Function 'fetch_and_cache_user_orders' uses a mutable default argument."
+      },
+      {
+        "line": 17,
+        "severity": "MAJOR",
+        "rule": "missing-http-timeout",
+        "message": "`requests.post()` called without `timeout=`; can hang worker indefinitely."
+      },
+      {
+        "line": 23,
+        "severity": "MAJOR",
+        "rule": "bare-except",
+        "message": "Bare `except:` catches SystemExit/KeyboardInterrupt and hides root causes."
+      }
+    ]
+  },
+  "review_output": {
+    "verdict": "REQUEST_CHANGES",
+    "static_findings_verified": 4,
+    "findings": [
+      {
+        "severity": "BLOCKER",
+        "line": 6,
+        "title": "Hardcoded Secret",
+        "impact": "Exposes sensitive credentials directly in source code, risking credential leakage and unauthorized API access.",
+        "fix_snippet": "import os\n\nAPI_KEY = os.environ.get(\"LEDGER_API_KEY\")"
+      },
+      {
+        "severity": "BLOCKER",
+        "line": 13,
+        "title": "SQL Injection Vulnerability",
+        "impact": "String interpolation in SQL queries allows untrusted input to execute arbitrary SQL commands, leading to data breaches or corruption.",
+        "fix_snippet": "query = \"SELECT id, total FROM orders WHERE user_id = ?\"\nrows = cursor.execute(query, (user_id,)).fetchall()"
+      },
+      {
+        "severity": "MAJOR",
+        "line": 9,
+        "title": "Mutable Default Argument",
+        "impact": "Using a list as a default argument causes state retention across function calls, resulting in unexpected data contamination between requests.",
+        "fix_snippet": "def fetch_and_cache_user_orders(user_id, audit_tags=None):\n    if audit_tags is None:\n        audit_tags = []"
+      },
+      {
+        "severity": "MAJOR",
+        "line": 17,
+        "title": "Missing HTTP Timeout",
+        "impact": "Outbound requests without an explicit timeout can hang worker processes indefinitely if the remote server fails to respond.",
+        "fix_snippet": "resp = requests.post(\n    \"https://internal-ledger.example/sync\",\n    headers={\"Authorization\": f\"Bearer {API_KEY}\"},\n    json={\"user_id\": user_id, \"count\": len(rows), \"tags\": audit_tags},\n    timeout=10,\n)"
+      },
+      {
+        "severity": "MAJOR",
+        "line": 23,
+        "title": "Bare Except Clause",
+        "impact": "Catching all exceptions with a bare except masks critical system errors like KeyboardInterrupt and SystemExit, making debugging extremely difficult.",
+        "fix_snippet": "    except requests.RequestException as e:\n        # Log exception here\n        pass"
+      }
+    ],
+    "positive_observations": [
+      "The file includes clear docstrings and imports standard libraries appropriately.",
+      "Database connection is properly established to query user orders."
+    ]
+  },
+  "evaluation_gateway_passed": true
+}

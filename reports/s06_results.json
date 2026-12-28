@@ -1,0 +1,55 @@
+{
+  "module": "S06_Skill_Instructions_Workflows_and_Feedback_Loops",
+  "skill_name": "pytest-unit-generator",
+  "max_fix_iterations_cap": 2,
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "generated_at_utc": "2026-12-28T02:14:38.994410+00:00",
+  "autonomous_workflow_run": {
+    "final_passed": true,
+    "fix_iterations_used": 0,
+    "total_test_runs": 1,
+    "tests_run": 6,
+    "logs": [
+      {
+        "run_number": 1,
+        "fix_iteration": 0,
+        "passed": true,
+        "tests_run": 6,
+        "decision_branch_a": "Branch A2: Pure Business Logic",
+        "decision_point_b": "Branch B1: PASS (all assertions green)",
+        "agent_diagnosis": "Successfully generated a robust 6-test suite covering happy paths, boundary tier rates, coupon clamping caps, invalid inputs, and negative subtotals using Decimal types. Verified via unit test execution with zero failures.",
+        "runner_output_excerpt": "test_calculate_net_invoice_cap_exceeded_clamps_at_thirty_percent (__main__.TestCalculateNetInvoice.test_calculate_net_invoice_cap_exceeded_clamps_at_thirty_percent) ... ok\ntest_calculate_net_invoice_enterprise_tier_with_coupon_happy_path (__main__.TestCalculateNetInvoice.test_calculate_net_invoice_enterprise_tier_with_coupon_happy_path) ... ok\ntest_calculate_net_invoice_float_input_raises_type_error (__main__.TestCalculateNetInvoice.test_calculate_net_invoice_float_input_raises_type_error) ... ok\ntest_calculate_net_invoice_invalid_tier_raises_error (__main__.TestCalculateNetInvoice.test_calculate_net_invoice_invalid_tier_raises_error) ... ok\ntest_calculate_net_invoice_negative_subtotal_raises_error (__main__.TestCalculateNetInvoice.test_calculate_net_invoice_negative_subtotal_raises_error) ... ok\ntest_calculate_net_invoice_standard_tier_no_coupon_happy_path (__main__.TestCalculateNetInvoice.test_calculate_net_invoice_standard_tier_no_coupon_happy_path) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.001s\n\nOK"
+      }
+    ]
+  },
+  "self_correction_loop_run": {
+    "final_passed": true,
+    "fix_iterations_used": 1,
+    "total_test_runs": 2,
+    "tests_run": 5,
+    "logs": [
+      {
+        "run_number": 1,
+        "fix_iteration": 0,
+        "passed": false,
+        "tests_run": 5,
+        "decision_branch_a": "Branch A2: Pure Business Logic",
+        "decision_point_b": "Branch B2: Test Defect detected -> entering Fix Iteration 1/2",
+        "agent_diagnosis": "Initial test suite draft queued for Step 4 verification.",
+        "runner_output_excerpt": "_self_correction_invoice.py\", line 17, in test_standard_tier_no_coupon\n    res = invoice_discount.calculate_net_invoice(subtotal=100.00, tier=\"standard\")\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Projects\\L3AI\\.agents\\skills\\pytest-unit-generator\\examples\\invoice_discount.py\", line 53, in calculate_net_invoice\n    raise TypeError(\"Money and percentage inputs must be Decimal, not float.\")\nTypeError: Money and percentage inputs must be Decimal, not float.\n\n======================================================================\nFAIL: test_enterprise_plus_high_coupon_hits_30_pct_cap (__main__.TestInvoiceDiscount.test_enterprise_plus_high_coupon_hits_30_pct_cap)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"D:\\Projects\\L3AI\\reports\\_s06_sandbox\\test_self_correction_invoice.py\", line 27, in test_enterprise_plus_high_coupon_hits_30_pct_cap\n    self.assertEqual(res[\"net_payable\"], Decimal(\"57.00\"))\nAssertionError: Decimal('70.00') != Decimal('57.00')\n\n----------------------------------------------------------------------\nRan 5 tests in 0.002s\n\nFAILED (failures=1, errors=1)"
+      },
+      {
+        "run_number": 2,
+        "fix_iteration": 1,
+        "passed": true,
+        "tests_run": 5,
+        "decision_branch_a": "Branch A2: Pure Business Logic",
+        "decision_point_b": "Branch B1: PASS (all assertions green)",
+        "agent_diagnosis": "Fixed two test defects: 1) test_standard_tier_no_coupon passed a float instead of a Decimal for subtotal, causing a TypeError per contract. 2) test_enterprise_plus_high_coupon_hits_30_pct_cap asserted 57.00 instead of the correct 30% capped net payable of 70.00.",
+        "runner_output_excerpt": "test_coupon_above_50_raises_invalid_coupon_rate (__main__.TestInvoiceDiscount.test_coupon_above_50_raises_invalid_coupon_rate) ... ok\ntest_enterprise_plus_high_coupon_hits_30_pct_cap (__main__.TestInvoiceDiscount.test_enterprise_plus_high_coupon_hits_30_pct_cap) ... ok\ntest_negative_subtotal_raises_domain_error (__main__.TestInvoiceDiscount.test_negative_subtotal_raises_domain_error) ... ok\ntest_standard_tier_no_coupon (__main__.TestInvoiceDiscount.test_standard_tier_no_coupon) ... ok\ntest_unknown_tier_raises_invalid_tier_error (__main__.TestInvoiceDiscount.test_unknown_tier_raises_invalid_tier_error) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.001s\n\nOK"
+      }
+    ]
+  },
+  "evaluation_gateway_passed": true
+}

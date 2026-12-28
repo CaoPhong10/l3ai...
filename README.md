@@ -1,76 +1,52 @@
-# L3AI — Prompting Engineering Module (`P01`, `P02`, `P03`)
+# L3AI — AI Engineer Roadmap (`Prompting` & `Agent Skills`)
 
-Production-style Python repository implementing all three checkpoints and the Evaluation Gateway of the **AI Engineer Roadmap — Prompting Module**:
-
-| Checkpoint | Case Study | Key Artifacts |
-|---|---|---|
-| **P01 · Instruction & Context Design** | Extract Acceptance Criteria as JSON | `src/p01_instruction_design/` → `reports/p01_report.md` & `reports/p01_results.json` |
-| **P02 · Few-Shot Examples** | Classify Bug Reports (Frozen Holdout Comparison) | `src/p02_few_shot/` → `reports/p02_report.md` & `reports/p02_results.json` |
-| **P03 · Prompt Robustness** | Malicious Instruction inside Retrieved Support Ticket | `src/p03_prompt_robustness/` → `reports/p03_report.md` & `reports/p03_results.json` |
+Production-grade Python repository implementing both the **Prompting Module (`P01–P03`)** and the **Agent Skills Module (`S01, S03, S04, S05, S06`)**, evaluated end-to-end on **`gemini-3.5-flash-lite`** (`temperature=0.0`).
 
 ---
 
-## Architecture & Evaluation Gateway Guarantees
+## 1. Prompting Module (`P01`, `P02`, `P03`)
 
-> **Senior AI Architect principle**: *Prompts are code — versioned, reviewed, evaluated, pinned to a model. Security rules live in code and permissions, not in prose.*
+| Checkpoint | Case Study | Code & Report |
+|---|---|---|
+| **P01 · Instruction & Context Design** | Extract Acceptance Criteria as JSON | `src/p01_instruction_design/` → `reports/p01_report.md` |
+| **P02 · Few-Shot Examples** | Classify Bug Reports (Frozen Holdout Comparison) | `src/p02_few_shot/` → `reports/p02_report.md` |
+| **P03 · Prompt Robustness** | Malicious Instruction inside Retrieved Support Ticket | `src/p03_prompt_robustness/` → `reports/p03_report.md` |
 
-1. **Structured Output Contract (`pydantic` v2, `extra="forbid"`)**: Every model response is validated against a strict schema before any downstream use.
-2. **Bounded Max-Retries Policy (`src/core/runner.py`)**: On malformed JSON or schema failure, the runner appends the model's invalid output and the **exact validation error** (never resending an identical prompt) and retries **at most 2 times** (`MAX_ALLOWED_RETRIES = 2`).
-3. **Infinite-Loop Guard (`src/core/runner.py`)**: Hard cap at 2 retries; `max_retries > 2` raises `ValueError`, and exhausted runs fail visibly with `StructuredOutputError` + full attempt trace.
-4. **Hallucination Guard (`src/p01_instruction_design/`)**: Explicitly permits `"unknown / not in context"` and `status="insufficient_context"`, requires verbatim `source_quote` citations, and includes an unanswerable test document (`SPEC-06`).
-5. **Defense-in-Depth & Code-Enforced Security (`src/p03_prompt_robustness/`)**:
-   - Input XML tag-breakout escaping (`src/core/xml_utils.py`)
-   - Strict schema & allow-list enums (`ALLOWED_ACTIONS`, `ALLOWED_QUEUES`)
-   - Zero outbound tools + outbound URL/markdown-image exfiltration blocker (breaking the **Lethal Trifecta**: private data + untrusted content + outbound channel)
-   - Canary/secret leak detector and trusted `ticket_id` integrity check
+## 2. Agent Skills Module (`S01`, `S03`, `S04`, `S05`, `S06`)
+
+All 5 skills live in `.agents/skills/<skill-name>/SKILL.md` following progressive-disclosure discovery rules:
+
+| Checkpoint | Workspace Skill (`.agents/skills/`) | Evaluation Harness & Report |
+|---|---|---|
+| **S01 · Agent Skill Anatomy** | `.agents/skills/python-code-review/` (`SKILL.md`, `scripts/static_scan.py`, `references/`, `examples/`) | `src/skills_eval/eval_s01.py` → `reports/s01_report.md` |
+| **S03 · Skill Testing & Safety** | `.agents/skills/safe-service-deploy/` (`SKILL.md`, `scripts/deploy_preflight.py`, `references/script-security-review.md`) | `src/skills_eval/eval_s03.py` → `reports/s03_report.md` |
+| **S04 · Description & Trigger Engineering** | `.agents/skills/jmeter-jmx-auditor/` (`SKILL.md`, `scripts/audit_jmx.py`, `examples/checkout_plan.jmx`) | `src/skills_eval/eval_s04.py` → `reports/s04_report.md` |
+| **S05 · Skill Runtime: Tools, Scripts & Permissions** | `.agents/skills/sqlite-schema-migrator/` (`SKILL.md`, `scripts/apply_migration.py`, `references/permissions-matrix.md`) | `src/skills_eval/eval_s05.py` → `reports/s05_report.md` |
+| **S06 · Skill Instructions: Workflows & Feedback Loops** | `.agents/skills/pytest-unit-generator/` (`SKILL.md`, `scripts/run_and_verify_tests.py`, `examples/invoice_discount.py`) | `src/skills_eval/eval_s06.py` → `reports/s06_report.md` |
 
 ---
 
 ## Quick Start
 
-### 1. Install Dependencies
+### 1. Install Dependencies & Run Unit Tests (19/19 Offline Tests)
 ```powershell
 pip install -r requirements.txt
-```
-
-### 2. Run Automated Unit Tests (Offline)
-Verifies retry/infinite-loop guards, XML breakout escaping, P01 hallucination guard, P02 zero holdout leakage, and P03 code-enforced validators against simulated compromised outputs:
-```powershell
 python -m unittest discover -s tests -v
 ```
 
-### 3. Configure Your LLM API Key (for Real Evaluation Runs)
-Copy `.env.example` to `.env` and fill in your provider, pinned model, and API key:
+### 2. Configure `.env`
+Copy `.env.example` to `.env` and fill in `GEMINI_API_KEY` (pinned to `gemini-3.5-flash-lite`, `temperature=0.0`).
+
+### 3. Run Real Evaluations
 ```powershell
-Copy-Item .env.example .env
-```
-Supported `LLM_PROVIDER` values: `gemini`, `openai`, `anthropic`, `openrouter`, `groq`, `ollama`, `mock`.
+# Run Prompting module (P01-P03):
+python run_all.py --task prompting --mode real
 
-Example `.env` for Google Gemini:
-```env
-LLM_PROVIDER=gemini
-LLM_MODEL=gemini-3.5-flash-lite
-LLM_TEMPERATURE=0.0
-GEMINI_API_KEY=your_api_key_here
+# Run Agent Skills module (S01, S03, S04, S05, S06):
+python run_all.py --task skills --mode real
+
+# Or run an individual checkpoint (p01|p02|p03|s01|s03|s04|s05|s06):
+python run_all.py --task s06 --mode real
 ```
 
-### 4. Run Real Evaluations & Generate Reports
-```powershell
-# Run all 3 checkpoints (P01, P02, P03) with your real API key:
-python run_all.py --mode real
-
-# Or run one checkpoint at a time:
-python run_all.py --task p01 --mode real
-python run_all.py --task p02 --mode real
-python run_all.py --task p03 --mode real
-
-# Offline dry-run (verifies full pipeline without API calls):
-python run_all.py --mode mock
-```
-
-Generated reports (ready to commit to GitHub and submit to mentor):
-- `reports/p01_report.md` + `reports/p01_results.json`
-- `reports/p02_report.md` + `reports/p02_results.json`
-- `reports/p03_report.md` + `reports/p03_results.json`
-
-See `SUBMISSION_GUIDE.md` for copy-paste submission notes ("Bạn đã làm thế nào") and pre-submission checklist mapping for each checkpoint.
+See `SUBMISSION_GUIDE.md` for ready-to-submit links, real empirical metrics, and pre-submission checklist answers for every checkpoint.
