@@ -1,6 +1,6 @@
 # L3AI — AI Engineer Roadmap (`Prompting` & `Agent Skills`)
 
-Production-grade Python repository implementing both the **Prompting Module (`P01–P03`)** and the **Agent Skills Module (`S01, S03, S04, S05, S06`)**, evaluated end-to-end on **`gemini-3.5-flash-lite`** (`temperature=0.0`).
+Production-grade Python repository implementing the **Prompting Module (`P01–P03`)**, **Agent Skills Module (`S01, S03–S07`)**, and **Tool & MCP Module (`T01`)**, evaluated end-to-end on **`gemini-3.5-flash-lite`** (`temperature=0.0`).
 
 ---
 
@@ -25,11 +25,17 @@ All 5 skills live in `.agents/skills/<skill-name>/SKILL.md` following progressiv
 | **S06 · Skill Instructions: Workflows & Feedback Loops** | `.agents/skills/pytest-unit-generator/` (`SKILL.md`, `scripts/run_and_verify_tests.py`, `examples/invoice_discount.py`) | `src/skills_eval/eval_s06.py` → `reports/s06_report.md` |
 | **S07 · Skill Distribution & Lifecycle** | `safe-service-deploy` (`v1.0.0` -> `v1.1.0` + `CHANGELOG.md`), deprecated `legacy-deploy-sh` (`sunset_date: 2027-01-31`), `.agents/skill-registry.json`, `.agents/skills.json`, `.github/CODEOWNERS`, `.github/workflows/skill-ci.yml` | `src/skills_eval/eval_s07.py` → `reports/s07_report.md` & `reports/s07_pr_body.md` |
 
+## 3. Tool & MCP Module (`T01`)
+
+| Checkpoint | Case Study & Implementation | Evaluation Harness & Report |
+|---|---|---|
+| **T01 · Tool Schemas** | Look up Issue Status (`get_issue_status`, `list_project_issues`) — Model proposes, `ToolHost` validates schema (`extra="forbid"`, strict types, regex/range) & returns structured `is_error` feedback | `src/t01_tool_schemas/` → `reports/t01_report.md` & `reports/t01_results.json` |
+
 ---
 
 ## Quick Start
 
-### 1. Install Dependencies & Run Unit Tests (19/19 Offline Tests)
+### 1. Install Dependencies & Run Unit Tests (26/26 Offline Tests)
 ```powershell
 pip install -r requirements.txt
 python -m unittest discover -s tests -v
@@ -46,8 +52,8 @@ python run_all.py --task prompting --mode real
 # Run Agent Skills module (S01, S03, S04, S05, S06):
 python run_all.py --task skills --mode real
 
-# Or run an individual checkpoint (p01|p02|p03|s01|s03|s04|s05|s06):
-python run_all.py --task s06 --mode real
+# Run Tool & MCP module (T01):
+python run_all.py --task t01 --mode real
 ```
 
 See `SUBMISSION_GUIDE.md` for ready-to-submit links, real empirical metrics, and pre-submission checklist answers for every checkpoint.

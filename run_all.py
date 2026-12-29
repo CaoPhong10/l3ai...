@@ -28,6 +28,7 @@ from src.skills_eval.eval_s04 import main as run_s04
 from src.skills_eval.eval_s05 import main as run_s05
 from src.skills_eval.eval_s06 import main as run_s06
 from src.skills_eval.eval_s07 import main as run_s07
+from src.t01_tool_schemas.run_t01 import main as run_t01
 
 
 def main() -> int:
@@ -40,6 +41,7 @@ def main() -> int:
             "all",
             "prompting",
             "skills",
+            "tools",
             "p01",
             "p02",
             "p03",
@@ -49,6 +51,7 @@ def main() -> int:
             "s05",
             "s06",
             "s07",
+            "t01",
         ],
         default="all",
         help="Which module or checkpoint to execute.",
@@ -64,6 +67,7 @@ def main() -> int:
     all_passed = True
     run_p = args.task in ("all", "prompting")
     run_s = args.task in ("all", "skills")
+    run_t = args.task in ("all", "tools")
 
     if run_p or args.task == "p01":
         p01 = run_p01(mode=args.mode)
@@ -164,6 +168,16 @@ def main() -> int:
             f"v1.0.0: {s07['v1_0_0_accuracy']*100:.1f}% -> v1.1.0: {s07['v1_1_0_accuracy']*100:.1f}% "
             f"({s07['accuracy_gain']*100:+.1f}%) | "
             f"S03 Regression: {s07['s03_regression_pass_rate']*100:.1f}% | "
+            f"Gateway: {'PASS' if gate else 'FAIL'}"
+        )
+
+    if run_t or args.task == "t01":
+        t01 = run_t01(mode=args.mode)
+        gate = t01["evaluation_gateway_passed"]
+        all_passed = all_passed and gate
+        print(
+            f"[T01] Scenarios Passed: {t01['scenarios_passed']}/{t01['scenarios_total']} "
+            f"({t01['pass_rate']*100:.1f}%) | "
             f"Gateway: {'PASS' if gate else 'FAIL'}"
         )
 
