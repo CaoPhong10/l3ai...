@@ -29,6 +29,7 @@ from src.skills_eval.eval_s05 import main as run_s05
 from src.skills_eval.eval_s06 import main as run_s06
 from src.skills_eval.eval_s07 import main as run_s07
 from src.t01_tool_schemas.run_t01 import main as run_t01
+from src.t02_mcp_architecture.run_t02 import main as run_t02
 
 
 def main() -> int:
@@ -52,6 +53,7 @@ def main() -> int:
             "s06",
             "s07",
             "t01",
+            "t02",
         ],
         default="all",
         help="Which module or checkpoint to execute.",
@@ -178,6 +180,16 @@ def main() -> int:
         print(
             f"[T01] Scenarios Passed: {t01['scenarios_passed']}/{t01['scenarios_total']} "
             f"({t01['pass_rate']*100:.1f}%) | "
+            f"Gateway: {'PASS' if gate else 'FAIL'}"
+        )
+
+    if run_t or args.task == "t02":
+        t02 = run_t02(mode=args.mode)
+        gate = t02["evaluation_gateway_passed"]
+        all_passed = all_passed and gate
+        print(
+            f"[T02] Scenarios Passed: {t02['scenarios_passed']}/{t02['scenarios_total']} "
+            f"({t02['pass_rate']*100:.1f}%) | "
             f"Gateway: {'PASS' if gate else 'FAIL'}"
         )
 
