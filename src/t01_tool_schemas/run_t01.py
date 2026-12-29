@@ -438,6 +438,30 @@ def _render_markdown(summary: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
+def _print_live_trace(user_prompt: str, loop_out: dict[str, Any], model_label: str) -> None:
+    print("\n" + "=" * 76)
+    print(f"[Model] {model_label}")
+    print(f"[User ] {user_prompt}")
+    print("-" * 76)
+    if not loop_out["tool_steps"]:
+        print("  (Model answered directly without proposing any tool call)")
+    for step in loop_out["tool_steps"]:
+        print(
+            f"  [Round {step['round']} | {step['call_id']}] Model proposed tool: {step['model_proposed_tool']}"
+        )
+        print(f"    Proposed args : {json.dumps(step['model_proposed_args'], ensure_ascii=False)}")
+        print(
+            f"    Host check    : schema_valid={step['host_validation_passed']} | "
+            f"handler_executed={step['handler_executed']}"
+        )
+        print(
+            f"    Host response : {json.dumps(step['tool_response_to_model'], ensure_ascii=False)}"
+        )
+    print("-" * 76)
+    print(f"[Assistant]\n{loop_out['final_answer']}")
+    print("=" * 76 + "\n")
+
+
 def main(mode: str = "real") -> dict[str, Any]:
     client = LLMClient(provider="mock") if mode == "mock" else LLMClient()
     return evaluate_t01(client)
@@ -445,10 +469,64 @@ def main(mode: str = "real") -> dict[str, Any]:
 
 if __name__ == "__main__":
     import argparse
+    import sys
 
-    parser = argparse.ArgumentParser(description="Run T01 Tool Schemas evaluation")
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+
+    parser = argparse.ArgumentParser(
+        description="Run T01 Tool Schemas evaluation or test live prompts with Gemini."
+    )
     parser.add_argument("--mode", choices=["real", "mock"], default="real")
+    parser.add_argument(
+        "--prompt",
+        type=str,
+        default=None,
+        help="Run a single custom prompt against the live model + ToolHost and print step-by-step trace.",
+    )
+    parser.add_argument(
+        "--interactive",
+        action="store_true",
+        help="Start an interactive CLI loop to type your own prompts and watch Model <-> ToolHost live.",
+    )
     args = parser.parse_args()
+
+    if args.prompt or args.interactive:
+        live_client = LLMClient(provider="mock") if args.mode == "mock" else LLMClient()
+        live_host = ToolHost()
+        label = f"{live_client.provider}/{live_client.model}"
+
+        if args.prompt:
+            out = run_tool_agent_loop(
+                client=live_client,
+                host=live_host,
+                user_prompt=args.prompt,
+                mock_turn_fn=_default_mock_turn_fn if live_client.provider == "mock" else None,
+            )
+            _print_live_trace(args.prompt, out, label)
+            sys.exit(0)
+
+        print(f"=== T01 Interactive Tool Playground ({label}) ===")
+        print("Available issues in DB: L3AI-101, L3AI-102, L3AI-104, L3AI-105")
+        print("Type a question (or 'exit' / 'quit' to stop).\n")
+        while True:
+            try:
+                q = input("You > ").strip()
+            except (EOFError, KeyboardInterrupt):
+                print("\nBye!")
+                break
+            if not q or q.lower() in ("exit", "quit", "q"):
+                print("Bye!")
+                break
+            out = run_tool_agent_loop(
+                client=live_client,
+                host=live_host,
+                user_prompt=q,
+                mock_turn_fn=_default_mock_turn_fn if live_client.provider == "mock" else None,
+            )
+            _print_live_trace(q, out, label)
+        sys.exit(0)
+
     res = main(mode=args.mode)
     print(
         f"[T01] Passed: {res['scenarios_passed']}/{res['scenarios_total']} "

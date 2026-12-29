@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "l3ai-issue-search": {
+      "command": "python",
+      "args": [
+        "-m",
+        "src.t02_mcp_architecture.server",
+        "--transport",
+        "stdio"
+      ],
+      "env": {
+        "PYTHONIOENCODING": "utf-8"
+      }
+    }
+  }
+}
