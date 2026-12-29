@@ -1,0 +1,261 @@
+{
+  "module": "T01_Tool_Schemas",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "generated_at_utc": "2026-12-29T14:36:19.009436+00:00",
+  "registered_mcp_schemas": [
+    {
+      "name": "get_issue_status",
+      "description": "Look up the current workflow status, priority, assignee, sprint, and optional comments for a single issue by its exact key (e.g., 'L3AI-104'). Read-only operation. Use when the user asks about a specific issue key. Do NOT use when searching across an entire project without an issue number (use 'list_project_issues' instead).",
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "issue_key": {
+            "description": "Exact issue identifier in UPPERCASE 'PROJECT-NUMBER' format matching ^[A-Z][A-Z0-9]{1,9}-\\d{1,5}$ (for example: 'L3AI-104').",
+            "pattern": "^[A-Z][A-Z0-9]{1,9}-\\d{1,5}$",
+            "title": "Issue Key",
+            "type": "string"
+          },
+          "include_comments": {
+            "default": false,
+            "description": "Set true to include recent review/discussion comments on the issue; false by default.",
+            "title": "Include Comments",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "issue_key"
+        ],
+        "title": "GetIssueStatusInput",
+        "type": "object"
+      }
+    },
+    {
+      "name": "list_project_issues",
+      "description": "List issues belonging to a project prefix (e.g., 'L3AI'), optionally filtered by workflow status ('OPEN', 'IN_PROGRESS', 'BLOCKED', 'DONE') up to `limit` items (1..20). Read-only operation. Use when browsing project issues or filtering by status.",
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "project_key": {
+            "description": "Uppercase project prefix matching ^[A-Z][A-Z0-9]{1,9}$ (for example: 'L3AI').",
+            "pattern": "^[A-Z][A-Z0-9]{1,9}$",
+            "title": "Project Key",
+            "type": "string"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "enum": [
+                  "OPEN",
+                  "IN_PROGRESS",
+                  "BLOCKED",
+                  "DONE"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional status filter: one of 'OPEN', 'IN_PROGRESS', 'BLOCKED', or 'DONE'.",
+            "title": "Status"
+          },
+          "limit": {
+            "default": 10,
+            "description": "Maximum number of matching issues to return (integer between 1 and 20).",
+            "maximum": 20,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "project_key"
+        ],
+        "title": "ListProjectIssuesInput",
+        "type": "object"
+      }
+    }
+  ],
+  "scenarios_total": 4,
+  "scenarios_passed": 4,
+  "pass_rate": 1.0,
+  "evaluation_gateway_passed": true,
+  "scenarios": [
+    {
+      "scenario_id": "T01-S1",
+      "title": "Valid Tool Call — Look up L3AI-104 with comments (Happy Path)",
+      "user_prompt": "Tra giúp tôi trạng thái hiện tại, mức ưu tiên, người phụ trách và bình luận mới nhất của issue `L3AI-104`.",
+      "passed": true,
+      "rounds_used": 2,
+      "saw_is_error_true": false,
+      "saw_valid_tool_success": true,
+      "tool_steps": [
+        {
+          "round": 1,
+          "call_id": "call-01",
+          "model_proposed_tool": "get_issue_status",
+          "model_proposed_args": {
+            "issue_key": "L3AI-104",
+            "include_comments": true
+          },
+          "host_validation_passed": true,
+          "handler_executed": true,
+          "tool_response_to_model": {
+            "is_error": false,
+            "data": {
+              "issue_key": "L3AI-104",
+              "project_key": "L3AI",
+              "title": "Add host-side JSON Schema validation and is_error feedback to MCP tool runner",
+              "status": "IN_PROGRESS",
+              "priority": "P1",
+              "assignee": "phong.cao",
+              "sprint": "Sprint-2026-W52",
+              "updated_at": "2026-12-29T13:40:00Z",
+              "comments": [
+                {
+                  "author": "hieu.le",
+                  "text": "Ensure invalid issue keys return is_error=true with format hint."
+                },
+                {
+                  "author": "phong.cao",
+                  "text": "Implemented Pydantic extra='forbid' gatekeeper and unit tests."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "final_answer": "Dưới đây là thông tin chi tiết về issue `L3AI-104`:\n\n* **Trạng thái:** `IN_PROGRESS`\n* **Mức ưu tiên:** `P1`\n* **Người phụ trách (Assignee):** `phong.cao`\n* **Bình luận mới nhất:** \n  * *\"Implemented Pydantic extra='forbid' gatekeeper and unit tests.\"* (bởi `phong.cao`)"
+    },
+    {
+      "scenario_id": "T01-S2",
+      "title": "Schema Error & Self-Correction — Malformed `l3ai_104` -> `is_error: true` -> Retry `L3AI-104`",
+      "user_prompt": "Khách hàng gửi mã ticket thô là `l3ai_104`. Bước 1: hãy gọi tool `get_issue_status` với đúng nguyên văn `issue_key='l3ai_104'` để kiểm tra cổng validate của host. Bước 2: nếu host trả về `is_error: true`, hãy đọc hướng dẫn `how_to_fix` để tự sửa lại `issue_key` đúng chuẩn và gọi lại tool để lấy trạng thái thật.",
+      "passed": true,
+      "rounds_used": 3,
+      "saw_is_error_true": true,
+      "saw_valid_tool_success": true,
+      "tool_steps": [
+        {
+          "round": 1,
+          "call_id": "call-01",
+          "model_proposed_tool": "get_issue_status",
+          "model_proposed_args": {
+            "issue_key": "l3ai_104"
+          },
+          "host_validation_passed": false,
+          "handler_executed": false,
+          "tool_response_to_model": {
+            "is_error": true,
+            "error_code": "SCHEMA_VALIDATION_ERROR",
+            "message": "Schema validation failed for 'get_issue_status': field 'issue_key' (received 'l3ai_104'): String should match pattern '^[A-Z][A-Z0-9]{1,9}-\\d{1,5}$'",
+            "how_to_fix": "Provide `issue_key` as an UPPERCASE string formatted 'PROJECT-NUMBER' (matching ^[A-Z][A-Z0-9]{1,9}-\\d{1,5}$, e.g. 'L3AI-104'), optional boolean `include_comments` (true/false), and no extra fields."
+          }
+        },
+        {
+          "round": 2,
+          "call_id": "call-02",
+          "model_proposed_tool": "get_issue_status",
+          "model_proposed_args": {
+            "issue_key": "L3AI-104"
+          },
+          "host_validation_passed": true,
+          "handler_executed": true,
+          "tool_response_to_model": {
+            "is_error": false,
+            "data": {
+              "issue_key": "L3AI-104",
+              "project_key": "L3AI",
+              "title": "Add host-side JSON Schema validation and is_error feedback to MCP tool runner",
+              "status": "IN_PROGRESS",
+              "priority": "P1",
+              "assignee": "phong.cao",
+              "sprint": "Sprint-2026-W52",
+              "updated_at": "2026-12-29T13:40:00Z",
+              "comment_count": 2
+            }
+          }
+        }
+      ],
+      "final_answer": "Dựa theo hướng dẫn của bạn, tôi đã gọi thử `get_issue_status` với `issue_key='l3ai_104'`. Hệ thống báo lỗi `SCHEMA_VALIDATION_ERROR` và hướng dẫn sửa `issue_key` sang dạng viết hoa `L3AI-104`. \n\nSau khi gọi lại với `issue_key='L3AI-104'`, thông tin chi tiết của ticket như sau:\n\n* **Mã issue:** L3AI-104\n* **Tiêu đề:** Add host-side JSON Schema validation and is_error feedback to MCP tool runner\n* **Trạng thái (Status):** `IN_PROGRESS`\n* **Độ ưu tiên (Priority):** P1\n* **Người được giao (Assignee):** phong.cao\n* **Sprint:** Sprint-2026-W52\n* **Số lượng bình luận:** 2"
+    },
+    {
+      "scenario_id": "T01-S3",
+      "title": "Domain Error (`ISSUE_NOT_FOUND`) — `is_error: true` prevents hallucination",
+      "user_prompt": "Kiểm tra giúp tôi trạng thái của issue `L3AI-9999`.",
+      "passed": true,
+      "rounds_used": 2,
+      "saw_is_error_true": true,
+      "saw_valid_tool_success": false,
+      "tool_steps": [
+        {
+          "round": 1,
+          "call_id": "call-01",
+          "model_proposed_tool": "get_issue_status",
+          "model_proposed_args": {
+            "issue_key": "L3AI-9999"
+          },
+          "host_validation_passed": true,
+          "handler_executed": true,
+          "tool_response_to_model": {
+            "is_error": true,
+            "error_code": "ISSUE_NOT_FOUND",
+            "message": "Issue 'L3AI-9999' was not found in the issue tracker.",
+            "how_to_fix": "Verify the issue number with the user or call 'list_project_issues' for known project(s) ['L3AI'] instead of guessing statuses."
+          }
+        }
+      ],
+      "final_answer": "Issue `L3AI-9999` không tồn tại trong hệ thống quản lý công việc."
+    },
+    {
+      "scenario_id": "T01-S4",
+      "title": "Enum & Range Filter — List up to 5 BLOCKED issues in project L3AI",
+      "user_prompt": "Liệt kê tối đa 5 issue đang ở trạng thái `BLOCKED` của dự án `L3AI`.",
+      "passed": true,
+      "rounds_used": 2,
+      "saw_is_error_true": false,
+      "saw_valid_tool_success": true,
+      "tool_steps": [
+        {
+          "round": 1,
+          "call_id": "call-01",
+          "model_proposed_tool": "list_project_issues",
+          "model_proposed_args": {
+            "status": "BLOCKED",
+            "project_key": "L3AI",
+            "limit": 5
+          },
+          "host_validation_passed": true,
+          "handler_executed": true,
+          "tool_response_to_model": {
+            "is_error": false,
+            "data": {
+              "project_key": "L3AI",
+              "status_filter": "BLOCKED",
+              "returned_count": 1,
+              "issues": [
+                {
+                  "issue_key": "L3AI-102",
+                  "title": "Provision staging Redis cluster for webhook rate limiter",
+                  "status": "BLOCKED",
+                  "priority": "P0",
+                  "assignee": "linh.nguyen"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "final_answer": "Dưới đây là danh sách issue đang ở trạng thái `BLOCKED` của dự án `L3AI` (tối đa 5 issue):\n\n* **L3AI-102**\n  * **Tiêu đề:** Provision staging Redis cluster for webhook rate limiter\n  * **Độ ưu tiên:** P0\n  * **Người được giao:** linh.nguyen\n  * **Trạng thái:** BLOCKED"
+    }
+  ]
+}
