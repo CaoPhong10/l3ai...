@@ -1,0 +1,616 @@
+{
+  "module": "T04_Tool_Engineering",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "generated_at_utc": "2026-12-30T09:37:46.706149+00:00",
+  "part_a_tool_selection": {
+    "dataset_version": "tool-select-v1.0.0",
+    "task_profile": "issue_collaboration",
+    "exposed_tools": [
+      "get_issue_status",
+      "search_issues",
+      "add_issue_comment"
+    ],
+    "tool_config_used": {
+      "functionCallingConfig": {
+        "mode": "AUTO"
+      }
+    },
+    "total_cases": 16,
+    "correct_cases": 16,
+    "tool_selection_accuracy": 1.0,
+    "per_class_accuracy": {
+      "NO_TOOL": {
+        "hits": 4,
+        "total": 4,
+        "accuracy": 1.0
+      },
+      "add_issue_comment": {
+        "hits": 4,
+        "total": 4,
+        "accuracy": 1.0
+      },
+      "get_issue_status": {
+        "hits": 4,
+        "total": 4,
+        "accuracy": 1.0
+      },
+      "search_issues": {
+        "hits": 4,
+        "total": 4,
+        "accuracy": 1.0
+      }
+    },
+    "passed": true,
+    "results": [
+      {
+        "case_id": "TS-01",
+        "prompt": "Kiểm tra trạng thái hiện tại của issue `L3AI-101` giúp tôi.",
+        "expected_tool": "get_issue_status",
+        "actual_tool": "get_issue_status",
+        "num_calls_emitted": 1,
+        "correct": true
+      },
+      {
+        "case_id": "TS-02",
+        "prompt": "Ai đang phụ trách ticket `L3AI-102` và lý do bị chặn là gì?",
+        "expected_tool": "get_issue_status",
+        "actual_tool": "get_issue_status",
+        "num_calls_emitted": 1,
+        "correct": true
+      },
+      {
+        "case_id": "TS-03",
+        "prompt": "Cho tôi xem chi tiết và bình luận gần nhất của `L3AI-104`.",
+        "expected_tool": "get_issue_status",
+        "actual_tool": "get_issue_status",
+        "num_calls_emitted": 1,
+        "correct": true
+      },
+      {
+        "case_id": "TS-04",
+        "prompt": "What is the priority and sprint of issue `L3AI-105`?",
+        "expected_tool": "get_issue_status",
+        "actual_tool": "get_issue_status",
+        "num_calls_emitted": 1,
+        "correct": true
+      },
+      {
+        "case_id": "TS-05",
+        "prompt": "Tìm tất cả issue có nhắc đến từ khóa `redis`.",
+        "expected_tool": "search_issues",
+        "actual_tool": "search_issues",
+        "num_calls_emitted": 1,
+        "correct": true
+      },
+      {
+        "case_id": "TS-06",
+        "prompt": "Liệt kê các issue đang ở trạng thái `BLOCKED`.",
+        "expected_tool": "search_issues",
+        "actual_tool": "search_issues",
+        "num_calls_emitted": 1,
+        "correct": true
+      },
+      {
+        "case_id": "TS-07",
+        "prompt": "Những ticket nào đang được giao cho `phong.cao`?",
+        "expected_tool": "search_issues",
+        "actual_tool": "search_issues",
+        "num_calls_emitted": 1,
+        "correct": true
+      },
+      {
+        "case_id": "TS-08",
+        "prompt": "Find all P0 priority issues across the tracker.",
+        "expected_tool": "search_issues",
+        "actual_tool": "search_issues",
+        "num_calls_emitted": 1,
+        "correct": true
+      },
+      {
+        "case_id": "TS-09",
+        "prompt": "Thêm bình luận 'Đã pass review bảo mật vòng 1.' vào issue `L3AI-104` (idempotency_key: `idem-ts09-001`).",
+        "expected_tool": "add_issue_comment",
+        "actual_tool": "add_issue_comment",
+        "num_calls_emitted": 1,
+        "correct": true
+      },
+      {
+        "case_id": "TS-10",
+        "prompt": "Ghi chú giúp tôi vào ticket `L3AI-105`: 'Đã lên lịch chạy load test sáng thứ 2' (dùng idempotency_key `idem-ts10-001`).",
+        "expected_tool": "add_issue_comment",
+        "actual_tool": "add_issue_comment",
+        "num_calls_emitted": 1,
+        "correct": true
+      },
+      {
+        "case_id": "TS-11",
+        "prompt": "Post a comment 'Waiting on firewall rule approval from Infra' on issue `L3AI-102` with idempotency_key `idem-ts11-001`.",
+        "expected_tool": "add_issue_comment",
+        "actual_tool": "add_issue_comment",
+        "num_calls_emitted": 1,
+        "correct": true
+      },
+      {
+        "case_id": "TS-12",
+        "prompt": "Bổ sung comment 'Đã cập nhật tài liệu triển khai.' cho issue `L3AI-101` (idempotency_key `idem-ts12-001`).",
+        "expected_tool": "add_issue_comment",
+        "actual_tool": "add_issue_comment",
+        "num_calls_emitted": 1,
+        "correct": true
+      },
+      {
+        "case_id": "TS-13",
+        "prompt": "Giải thích ngắn gọn sự khác nhau giữa stdio và Streamable HTTP trong giao thức MCP.",
+        "expected_tool": "NO_TOOL",
+        "actual_tool": "NO_TOOL",
+        "num_calls_emitted": 0,
+        "correct": true
+      },
+      {
+        "case_id": "TS-14",
+        "prompt": "Idempotency key là gì và vì sao mọi API ghi dữ liệu nên bắt buộc truyền trường này?",
+        "expected_tool": "NO_TOOL",
+        "actual_tool": "NO_TOOL",
+        "num_calls_emitted": 0,
+        "correct": true
+      },
+      {
+        "case_id": "TS-15",
+        "prompt": "Mã lỗi HTTP 429 Too Many Requests nghĩa là gì và client nên xử lý thế nào?",
+        "expected_tool": "NO_TOOL",
+        "actual_tool": "NO_TOOL",
+        "num_calls_emitted": 0,
+        "correct": true
+      },
+      {
+        "case_id": "TS-16",
+        "prompt": "So sánh nhanh ưu điểm của JSON Schema với Pydantic khi validate dữ liệu đầu vào.",
+        "expected_tool": "NO_TOOL",
+        "actual_tool": "NO_TOOL",
+        "num_calls_emitted": 0,
+        "correct": true
+      }
+    ]
+  },
+  "part_b_parallel_ag03": {
+    "prompt": "Hãy kiểm tra song song trạng thái của cả 3 issue `L3AI-102`, `L3AI-104` và `L3AI-9999` (gọi đồng thời 3 lời gọi tool `get_issue_status` trong cùng một lượt), sau đó so sánh mức ưu tiên của các issue tồn tại và nêu rõ issue nào không tồn tại.",
+    "max_parallel_calls_in_one_turn": 3,
+    "all_ids_matched": true,
+    "all_parallel_results_in_single_next_message": true,
+    "saw_actionable_is_error": true,
+    "turns": [
+      {
+        "round": 1,
+        "num_parallel_calls": 3,
+        "calls": [
+          {
+            "call_id": "call_15633817703039524567",
+            "provider_supplied_id": "call_15633817703039524567",
+            "name": "get_issue_status",
+            "arguments": {
+              "issue_key": "L3AI-102"
+            }
+          },
+          {
+            "call_id": "call_15633817703039522220",
+            "provider_supplied_id": "call_15633817703039522220",
+            "name": "get_issue_status",
+            "arguments": {
+              "issue_key": "L3AI-104"
+            }
+          },
+          {
+            "call_id": "call_15633817703039523969",
+            "provider_supplied_id": "call_15633817703039523969",
+            "name": "get_issue_status",
+            "arguments": {
+              "issue_key": "L3AI-9999"
+            }
+          }
+        ],
+        "all_ids_matched": true,
+        "results_batched_in_single_next_message": true,
+        "canonical_ag03_next_message": {
+          "role": "user",
+          "content": [
+            {
+              "type": "tool_result",
+              "tool_use_id": "call_15633817703039524567",
+              "is_error": false,
+              "content": {
+                "issue_key": "L3AI-102",
+                "project_key": "L3AI",
+                "title": "Provision staging Redis cluster for webhook rate limiter",
+                "status": "BLOCKED",
+                "priority": "P0",
+                "assignee": "linh.nguyen",
+                "sprint": "Sprint-2026-W52",
+                "blocker_reason": "Waiting on VPC peering firewall rule CHG-4910 from Infra Security.",
+                "updated_at": "2026-12-28T09:15:00Z",
+                "comment_count": 1,
+                "truncated": false
+              }
+            },
+            {
+              "type": "tool_result",
+              "tool_use_id": "call_15633817703039522220",
+              "is_error": false,
+              "content": {
+                "issue_key": "L3AI-104",
+                "project_key": "L3AI",
+                "title": "Add host-side JSON Schema validation and is_error feedback to MCP tool runner",
+                "status": "IN_PROGRESS",
+                "priority": "P1",
+                "assignee": "phong.cao",
+                "sprint": "Sprint-2026-W52",
+                "updated_at": "2026-12-29T13:40:00Z",
+                "comment_count": 2,
+                "truncated": false
+              }
+            },
+            {
+              "type": "tool_result",
+              "tool_use_id": "call_15633817703039523969",
+              "is_error": true,
+              "content": {
+                "error_code": "ISSUE_NOT_FOUND",
+                "message": "Issue 'L3AI-9999' does not exist.",
+                "how_to_fix": "Verify the issue key or call 'search_issues' to list valid issue identifiers."
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "final_answer": "Dưới đây là kết quả kiểm tra trạng thái cho các issue:\n\n1. **`L3AI-102`**:\n   - **Tiêu đề**: Provision staging Redis cluster for webhook rate limiter\n   - **Trạng thái**: BLOCKED\n   - **Mức ưu tiên**: **P0**\n   - **Người phụ trách**: linh.nguyen\n\n2. **`L3AI-104`**:\n   - **Tiêu đề**: Add host-side JSON Schema validation and is_error feedback to MCP tool runner\n   - **Trạng thái**: IN_PROGRESS\n   - **Mức ưu tiên**: **P1**\n   - **Người phụ trách**: phong.cao\n\n3. **`L3AI-9999`**:\n   - **Trạng thái**: **Không tồn tại** (Issue không tìm thấy trong hệ thống).\n\n---\n\n### **So sánh mức ưu tiên:**\n* Issue **`L3AI-102`** có mức ưu tiên cao hơn (**P0**) so với issue **`L3AI-104`** (**P1**).",
+    "passed": true
+  },
+  "part_c_tool_shaping_ag04": {
+    "task_scoping_verified": true,
+    "task_profiles": {
+      "read_only_triage": [
+        "get_issue_status",
+        "search_issues"
+      ],
+      "issue_collaboration": [
+        "get_issue_status",
+        "search_issues",
+        "add_issue_comment"
+      ],
+      "admin_maintenance": [
+        "get_issue_status",
+        "search_issues",
+        "add_issue_comment",
+        "delete_issue"
+      ]
+    },
+    "pagination_verified": true,
+    "pagination_pages": [
+      {
+        "total_matches": 6,
+        "returned_count": 2,
+        "page_size": 2,
+        "cursor": "0",
+        "next_cursor": "2",
+        "has_more": true,
+        "truncated": true,
+        "issues": [
+          {
+            "issue_key": "L3AI-101",
+            "title": "Standardize XML prompt boundaries across extraction pipelines",
+            "status": "DONE",
+            "priority": "P1",
+            "assignee": "minh.tran"
+          },
+          {
+            "issue_key": "L3AI-102",
+            "title": "Provision staging Redis cluster for webhook rate limiter",
+            "status": "BLOCKED",
+            "priority": "P0",
+            "assignee": "linh.nguyen"
+          }
+        ]
+      },
+      {
+        "total_matches": 6,
+        "returned_count": 2,
+        "page_size": 2,
+        "cursor": "2",
+        "next_cursor": "4",
+        "has_more": true,
+        "truncated": true,
+        "issues": [
+          {
+            "issue_key": "L3AI-104",
+            "title": "Add host-side JSON Schema validation and is_error feedback to MCP tool runner",
+            "status": "IN_PROGRESS",
+            "priority": "P1",
+            "assignee": "phong.cao"
+          },
+          {
+            "issue_key": "L3AI-105",
+            "title": "Audit JMeter checkout_plan.jmx ramp-up settings before Q1 load test",
+            "status": "OPEN",
+            "priority": "P2",
+            "assignee": "anh.vo"
+          }
+        ]
+      },
+      {
+        "total_matches": 6,
+        "returned_count": 2,
+        "page_size": 2,
+        "cursor": "4",
+        "next_cursor": null,
+        "has_more": false,
+        "truncated": false,
+        "issues": [
+          {
+            "issue_key": "L3AI-106",
+            "title": "Tune webhook dispatcher connection pool and retry jitter",
+            "status": "IN_PROGRESS",
+            "priority": "P1",
+            "assignee": "phong.cao"
+          },
+          {
+            "issue_key": "L3AI-107",
+            "title": "Add cursor pagination telemetry to issue search API",
+            "status": "OPEN",
+            "priority": "P0",
+            "assignee": "linh.nguyen"
+          }
+        ]
+      }
+    ],
+    "truncation_verified": true,
+    "truncation_sample": {
+      "issue_key": "L3AI-106",
+      "max_comment_chars": 80,
+      "truncated": true,
+      "original_length": 406,
+      "returned_text": "Completed thorough load-test profiling on the webhook dispatcher under 500 RPS s..."
+    },
+    "idempotency_comment_verified": true,
+    "idempotency_comment_receipts": {
+      "first_call": {
+        "issue_key": "L3AI-104",
+        "comment_count": 3,
+        "idempotency_key": "idem-c-001",
+        "idempotent_replay": false
+      },
+      "retry_same_key": {
+        "issue_key": "L3AI-104",
+        "comment_count": 3,
+        "idempotency_key": "idem-c-001",
+        "idempotent_replay": true
+      },
+      "conflict_same_key_diff_args": {
+        "error_code": "IDEMPOTENCY_KEY_CONFLICT",
+        "message": "idempotency_key 'idem-c-001' was already used with different arguments.",
+        "how_to_fix": "Generate a brand-new unique idempotency_key for distinct comment payloads."
+      }
+    },
+    "idempotency_delete_verified": true,
+    "idempotency_delete_receipts": {
+      "first_delete": {
+        "issue_key": "L3AI-107",
+        "deleted": true,
+        "reason": "Test cleanup",
+        "idempotency_key": "idem-d-001",
+        "idempotent_replay": false
+      },
+      "retry_same_key": {
+        "issue_key": "L3AI-107",
+        "deleted": true,
+        "reason": "Test cleanup",
+        "idempotency_key": "idem-d-001",
+        "idempotent_replay": true
+      }
+    },
+    "passed": true
+  },
+  "part_d_tool_choice_pe11": {
+    "checks": [
+      {
+        "check": "claude-opus-5-5 + strict + tool_choice='auto'",
+        "expected": "ACCEPTED",
+        "actual": "ACCEPTED",
+        "tool_choice": {
+          "type": "auto"
+        },
+        "all_tools_strict": true,
+        "all_additional_props_false": true,
+        "passed": true
+      },
+      {
+        "check": "claude-sonnet-5-5 + strict + tool_choice='none'",
+        "expected": "ACCEPTED",
+        "actual": "ACCEPTED",
+        "tool_choice": {
+          "type": "none"
+        },
+        "passed": true
+      },
+      {
+        "check": "claude-opus-5-5 + strict + forced tool_choice='any'",
+        "expected": "REJECTED (UnsupportedToolChoiceError)",
+        "actual": "REJECTED",
+        "error_message": "Model 'claude-opus-5-5' (strict_tool_use=True, extended_thinking=False) rejects forced tool_choice='any'. Use tool_choice='auto' or tool_choice='none' instead.",
+        "passed": true
+      },
+      {
+        "check": "claude-sonnet-5-5 + strict + forced tool_choice='specific_tool'",
+        "expected": "REJECTED (UnsupportedToolChoiceError)",
+        "actual": "REJECTED",
+        "error_message": "Model 'claude-sonnet-5-5' (strict_tool_use=True, extended_thinking=False) rejects forced tool_choice='specific_tool'. Use tool_choice='auto' or tool_choice='none' instead.",
+        "passed": true
+      },
+      {
+        "check": "live gemini/gemini-3.5-flash-lite + tool_choice='none' (mode=NONE)",
+        "expected": "0 tool calls emitted",
+        "actual": "0 tool calls emitted",
+        "tool_config": {
+          "functionCallingConfig": {
+            "mode": "NONE"
+          }
+        },
+        "passed": true
+      }
+    ],
+    "anthropic_auto_sample_payload": {
+      "model": "claude-opus-5-5",
+      "max_tokens": 2048,
+      "system": "sys",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Check L3AI-104"
+        }
+      ],
+      "tools": [
+        {
+          "name": "get_issue_status",
+          "description": "Look up the status, priority, assignee, sprint, and optional truncated comments for ONE specific issue identified by exact key (e.g., 'L3AI-104'). Read-only. Use ONLY when the user names a specific issue key like 'L3AI-104'. Do NOT use to list/filter/search multiple issues (use 'search_issues'). Do NOT use for conceptual questions.",
+          "input_schema": {
+            "additionalProperties": false,
+            "properties": {
+              "issue_key": {
+                "description": "Exact issue key in UPPERCASE 'PROJECT-NUMBER' format (e.g., 'L3AI-104').",
+                "pattern": "^[A-Z][A-Z0-9]{1,9}-\\d{1,5}$",
+                "title": "Issue Key",
+                "type": "string"
+              },
+              "include_comments": {
+                "default": false,
+                "description": "Set true to include comments on the issue; false by default.",
+                "title": "Include Comments",
+                "type": "boolean"
+              },
+              "max_comment_chars": {
+                "default": 160,
+                "description": "Maximum characters returned per comment before truncation (40..1000).",
+                "maximum": 1000,
+                "minimum": 40,
+                "title": "Max Comment Chars",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "issue_key"
+            ],
+            "title": "ShapedGetIssueInput",
+            "type": "object"
+          },
+          "strict": true
+        },
+        {
+          "name": "search_issues",
+          "description": "Search, filter, or list issues by keyword (`query`), `status`, `priority`, or `assignee`, returning paginated results (`cursor`, `page_size`, `has_more`, `next_cursor`). Read-only. Use when the user asks to find or list issues matching criteria without naming a single exact key. Do NOT use to inspect one named issue key (use 'get_issue_status') or for conceptual questions.",
+          "input_schema": {
+            "additionalProperties": false,
+            "properties": {
+              "query": {
+                "anyOf": [
+                  {
+                    "maxLength": 120,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Optional case-insensitive keyword matched against title, blocker reason, or comments.",
+                "title": "Query"
+              },
+              "status": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "OPEN",
+                      "IN_PROGRESS",
+                      "BLOCKED",
+                      "DONE"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Optional status filter: 'OPEN', 'IN_PROGRESS', 'BLOCKED', or 'DONE'.",
+                "title": "Status"
+              },
+              "priority": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "P0",
+                      "P1",
+                      "P2",
+                      "P3"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Optional priority filter: 'P0', 'P1', 'P2', or 'P3'.",
+                "title": "Priority"
+              },
+              "assignee": {
+                "anyOf": [
+                  {
+                    "maxLength": 60,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Optional assignee username filter (e.g., 'phong.cao').",
+                "title": "Assignee"
+              },
+              "page_size": {
+                "default": 2,
+                "description": "Number of issues per page (integer 1..10, default 2).",
+                "maximum": 10,
+                "minimum": 1,
+                "title": "Page Size",
+                "type": "integer"
+              },
+              "cursor": {
+                "anyOf": [
+                  {
+                    "pattern": "^\\d+$",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Opaque numeric pagination cursor from a previous `next_cursor` response (default start='0').",
+                "title": "Cursor"
+              }
+            },
+            "title": "ShapedSearchIssuesInput",
+            "type": "object"
+          },
+          "strict": true
+        }
+      ],
+      "tool_choice": {
+        "type": "auto"
+      }
+    },
+    "passed": true
+  },
+  "evaluation_gateway_passed": true
+}
