@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "principle": "least_privilege_fail_closed",
+  "default_policy": "deny",
+  "connector": {
+    "profile_name": "l3ai-issues-readonly-connector",
+    "transport": "streamable-http",
+    "token_env_var": "MCP_CONNECTOR_TOKEN",
+    "granted_scopes": [
+      "issues:read"
+    ],
+    "omitted_high_risk_scopes": [
+      "issues:comment",
+      "issues:write",
+      "issues:delete"
+    ]
+  },
+  "host_tool_policies": {
+    "search_issues": {
+      "decision": "allow",
+      "risk_level": "low",
+      "reason": "Read-only search query with bounded limit (1..20) and zero state mutation."
+    },
+    "get_issue_status": {
+      "decision": "allow",
+      "risk_level": "low",
+      "reason": "Read-only lookup of a single issue record."
+    },
+    "add_issue_comment": {
+      "decision": "ask",
+      "risk_level": "medium",
+      "reason": "Appends user-visible state to an issue; requires explicit human confirmation before forwarding."
+    },
+    "delete_issue": {
+      "decision": "deny",
+      "risk_level": "critical_destructive",
+      "reason": "Irreversible destructive deletion; permanently blocked by Host policy and excluded from connector scopes."
+    }
+  },
+  "trace_security": {
+    "redact_headers": [
+      "Authorization",
+      "X-Connector-Token",
+      "x-goog-api-key",
+      "x-api-key"
+    ],
+    "forbid_raw_tokens_in_logs": true
+  }
+}
