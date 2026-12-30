@@ -31,6 +31,7 @@ from src.skills_eval.eval_s07 import main as run_s07
 from src.t01_tool_schemas.run_t01 import main as run_t01
 from src.t02_mcp_architecture.run_t02 import main as run_t02
 from src.t03_mcp_permissions.run_t03 import main as run_t03
+from src.t04_tool_engineering.run_t04 import main as run_t04
 
 
 def main() -> int:
@@ -56,6 +57,7 @@ def main() -> int:
             "t01",
             "t02",
             "t03",
+            "t04",
         ],
         default="all",
         help="Which module or checkpoint to execute.",
@@ -203,6 +205,20 @@ def main() -> int:
             f"[T03] Scenarios Passed: {t03['scenarios_passed']}/{t03['scenarios_total']} "
             f"({t03['pass_rate']*100:.1f}%) | "
             f"Token Leak: {t03['token_leak_detected']} | "
+            f"Gateway: {'PASS' if gate else 'FAIL'}"
+        )
+
+    if run_t or args.task == "t04":
+        t04 = run_t04(mode=args.mode)
+        gate = t04["evaluation_gateway_passed"]
+        all_passed = all_passed and gate
+        a = t04["part_a_tool_selection"]
+        b = t04["part_b_parallel_ag03"]
+        print(
+            f"[T04] Selection Acc: {a['correct_cases']}/{a['total_cases']} ({a['tool_selection_accuracy']*100:.1f}%) | "
+            f"Parallel AG03: {'PASS' if b['passed'] else 'FAIL'} (max={b['max_parallel_calls_in_one_turn']}) | "
+            f"Shaping AG04: {'PASS' if t04['part_c_tool_shaping_ag04']['passed'] else 'FAIL'} | "
+            f"tool_choice PE11: {'PASS' if t04['part_d_tool_choice_pe11']['passed'] else 'FAIL'} | "
             f"Gateway: {'PASS' if gate else 'FAIL'}"
         )
 
