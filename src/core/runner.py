@@ -48,11 +48,24 @@ class StructuredRunResult(Generic[T]):
     total_latency_ms: float
     traces: list[AttemptTrace] = field(default_factory=list)
     final_error: str | None = None
+    template_hash: str | None = None
+    stable_prefix_hash: str | None = None
+    thinking_budget: int | None = None
+    thinking_level: str | None = None
+    prompt_tokens: int = 0
+    completion_tokens: int = 0
+    thoughts_tokens: int = 0
+    cached_tokens: int = 0
 
     def to_audit_dict(self) -> dict[str, Any]:
         return {
+            "template_id": self.prompt_id,
             "prompt_id": self.prompt_id,
             "prompt_version": self.prompt_version,
+            "template_hash": self.template_hash,
+            "stable_prefix_hash": self.stable_prefix_hash,
+            "thinking_budget": self.thinking_budget,
+            "thinking_level": self.thinking_level,
             "provider": self.provider,
             "model": self.model,
             "temperature": self.temperature,
@@ -61,6 +74,10 @@ class StructuredRunResult(Generic[T]):
             "attempts": self.attempts,
             "retries_used": self.retries_used,
             "total_latency_ms": round(self.total_latency_ms, 2),
+            "prompt_tokens": self.prompt_tokens,
+            "completion_tokens": self.completion_tokens,
+            "thoughts_tokens": self.thoughts_tokens,
+            "cached_tokens": self.cached_tokens,
             "final_error": self.final_error,
             "traces": [
                 {
@@ -106,6 +123,10 @@ def run_structured(
     schema_cls: type[T],
     max_retries: int = MAX_ALLOWED_RETRIES,
     raise_on_failure: bool = False,
+    template_hash: str | None = None,
+    stable_prefix_hash: str | None = None,
+    thinking_budget: int | None = None,
+    thinking_level: str | None = None,
 ) -> StructuredRunResult[T]:
     """Execute a prompt and validate its JSON output against `schema_cls`.
 
@@ -124,6 +145,10 @@ def run_structured(
     messages: list[LLMMessage] = [LLMMessage(role="user", content=user_prompt)]
     traces: list[AttemptTrace] = []
     total_latency_ms = 0.0
+    total_prompt_tokens = 0
+    total_completion_tokens = 0
+    total_thoughts_tokens = 0
+    total_cached_tokens = 0
     last_error: str | None = None
 
     for attempt_idx in range(max_retries + 1):
@@ -132,8 +157,14 @@ def run_structured(
             system_prompt=system_prompt,
             messages=messages,
             json_mode=True,
+            thinking_budget=thinking_budget,
+            thinking_level=thinking_level,
         )
         total_latency_ms += response.latency_ms
+        total_prompt_tokens += int(response.prompt_tokens or 0)
+        total_completion_tokens += int(response.completion_tokens or 0)
+        total_thoughts_tokens += int((response.raw_metadata or {}).get("thoughts_tokens", 0) or 0)
+        total_cached_tokens += int((response.raw_metadata or {}).get("cached_tokens", 0) or 0)
         raw_text = response.content
 
         try:
@@ -161,6 +192,14 @@ def run_structured(
                 total_latency_ms=round(total_latency_ms, 2),
                 traces=traces,
                 final_error=None,
+                template_hash=template_hash,
+                stable_prefix_hash=stable_prefix_hash,
+                thinking_budget=thinking_budget,
+                thinking_level=thinking_level,
+                prompt_tokens=total_prompt_tokens,
+                completion_tokens=total_completion_tokens,
+                thoughts_tokens=total_thoughts_tokens,
+                cached_tokens=total_cached_tokens,
             )
         except (json.JSONDecodeError, ValidationError) as exc:
             error_msg = str(exc)
@@ -186,7 +225,7 @@ def run_structured(
                             "Your previous JSON output failed strict schema validation with this exact error:\n"
                             f"{error_msg}\n"
                             "</validation_error>\n"
-                            "Return ONLY a corrected JSON object that satisfies the exact schema contract. "
+                            "Return a single corrected JSON object that satisfies the exact schema contract. "
                             "Do not include markdown commentary outside the JSON."
                         ),
                     )
@@ -205,6 +244,14 @@ def run_structured(
         total_latency_ms=round(total_latency_ms, 2),
         traces=traces,
         final_error=last_error,
+        template_hash=template_hash,
+        stable_prefix_hash=stable_prefix_hash,
+        thinking_budget=thinking_budget,
+        thinking_level=thinking_level,
+        prompt_tokens=total_prompt_tokens,
+        completion_tokens=total_completion_tokens,
+        thoughts_tokens=total_thoughts_tokens,
+        cached_tokens=total_cached_tokens,
     )
     if raise_on_failure:
         raise StructuredOutputError(

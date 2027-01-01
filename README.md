@@ -1,16 +1,17 @@
 # L3AI — AI Engineer Roadmap (`Prompting` & `Agent Skills`)
 
-Production-grade Python repository implementing the **Prompting Module (`P01–P03`)**, **Agent Skills Module (`S01, S03–S07`)**, and **Tool & MCP Module (`T01–T04`)**, evaluated end-to-end on **`gemini-3.5-flash-lite`** (`temperature=0.0`).
+Production-grade Python repository implementing the **Prompting Module (`P01–P04`)**, **Agent Skills Module (`S01, S03–S07`)**, and **Tool & MCP Module (`T01–T04`)**, evaluated end-to-end on **`gemini-3.5-flash-lite`** (`temperature=0.0`).
 
 ---
 
-## 1. Prompting Module (`P01`, `P02`, `P03`)
+## 1. Prompting Module (`P01`, `P02`, `P03`, `P04`)
 
 | Checkpoint | Case Study | Code & Report |
 |---|---|---|
 | **P01 · Instruction & Context Design** | Extract Acceptance Criteria as JSON | `src/p01_instruction_design/` → `reports/p01_report.md` |
 | **P02 · Few-Shot Examples** | Classify Bug Reports (Frozen Holdout Comparison) | `src/p02_few_shot/` → `reports/p02_report.md` |
 | **P03 · Prompt Robustness** | Malicious Instruction inside Retrieved Support Ticket | `src/p03_prompt_robustness/` → `reports/p03_report.md` |
+| **P04 · Production Standards (Rubric 4–10)** | Versioned `.prompt.md` templates, strict escaping, SHA-256 hash audit, calm authoring lint (`0` shouted rules), quote-first + escape hatch, abstention vs accuracy, per-route `thinkingLevel` effort sweep & `<thinking>`/`<answer>` | `src/p04_prompt_standards/` → `reports/p04_prompt_standards_report.md` & `reports/p04_prompt_standards_results.json` |
 
 ## 2. Agent Skills Module (`S01`, `S03`, `S04`, `S05`, `S06`)
 
@@ -38,7 +39,7 @@ All 5 skills live in `.agents/skills/<skill-name>/SKILL.md` following progressiv
 
 ## Quick Start
 
-### 1. Install Dependencies & Run Unit Tests (35/35 Offline Tests)
+### 1. Install Dependencies & Run Unit Tests (44/44 Offline Tests)
 ```powershell
 pip install -r requirements.txt
 python -m unittest discover -s tests -v
@@ -49,8 +50,9 @@ Copy `.env.example` to `.env` and fill in `GEMINI_API_KEY` (pinned to `gemini-3.
 
 ### 3. Run Real Evaluations
 ```powershell
-# Run Prompting module (P01-P03):
+# Run Prompting module (P01-P04):
 python run_all.py --task prompting --mode real
+python run_all.py --task p04 --mode real
 
 # Run Agent Skills module (S01, S03, S04, S05, S06):
 python run_all.py --task skills --mode real
