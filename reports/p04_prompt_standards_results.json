@@ -1,0 +1,1465 @@
+{
+  "task": "P04_prompt_engineering_production_standards",
+  "mode": "real",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "template_governance": {
+    "passed": true,
+    "all_calls_log_id_version_hash": true,
+    "templates": [
+      {
+        "template_id": "p04_spec_extraction",
+        "version": "1.0.0",
+        "path": "src/p04_prompt_standards/templates/spec_extraction/v1.0.0.prompt.md",
+        "template_hash": "4ce304ea65903de6b0d035d52734a4bcdc008ec723eddaf133c57c68c28576a8",
+        "stable_prefix_hash": "8b9c0acc106aad22c7b1f541d931b449e6dbdfb320eadc7804fbced519735323",
+        "reader": "engineering-qa-lead",
+        "purpose": "Extract quote-first acceptance criteria JSON from a product spec for automated QA review",
+        "length_budget": "summary under 240 characters, 1 to 8 criteria when extractable",
+        "uses_tagged_reasoning": false,
+        "lint_passed": true,
+        "lint_violations": [],
+        "order_passed": true,
+        "order_issues": []
+      },
+      {
+        "template_id": "p04_route_fast_triage",
+        "version": "1.0.0",
+        "path": "src/p04_prompt_standards/templates/route_fast_triage/v1.0.0.prompt.md",
+        "template_hash": "dbb4df5496b46bce939379c1c820a70852f2599588ea8574ba4c33be861d8726",
+        "stable_prefix_hash": "71a0fc6632eea9db4b7e9d66addd87b8c0fa890274ee73ef20b4a835ba45565f",
+        "reader": "on-call-incident-router",
+        "purpose": "Fast low-latency classification of incoming support tickets into severity and owner team",
+        "length_budget": "summary under 160 characters, direct JSON without reasoning tags",
+        "uses_tagged_reasoning": false,
+        "lint_passed": true,
+        "lint_violations": [],
+        "order_passed": true,
+        "order_issues": []
+      },
+      {
+        "template_id": "p04_route_auditable_risk",
+        "version": "1.0.0",
+        "path": "src/p04_prompt_standards/templates/route_auditable_risk/v1.0.0.prompt.md",
+        "template_hash": "267772495734a6d80cb268babd47f1102196bbec2b95d8213d14b18d2c6e7059",
+        "stable_prefix_hash": "8c0d38c96c557c4e59ac049bd5b679b141b6a3ee3127492ef5aaea144b7264b4",
+        "reader": "release-compliance-auditor",
+        "purpose": "Multi-constraint production release risk review with separated auditable reasoning trace",
+        "length_budget": "thinking concise (2 to 5 bullets), answer JSON summary under 220 characters",
+        "uses_tagged_reasoning": true,
+        "lint_passed": true,
+        "lint_violations": [],
+        "order_passed": true,
+        "order_issues": []
+      }
+    ],
+    "unique_prefix_hashes": {
+      "p04_spec_extraction": 1,
+      "p04_route_fast_triage": 1,
+      "p04_route_auditable_risk": 1
+    }
+  },
+  "part_a_metrics": {
+    "total_cases": 8,
+    "schema_valid_cases": 8,
+    "schema_validity_rate": 1.0,
+    "business_rules_passed_cases": 8,
+    "business_rules_pass_rate": 1.0,
+    "overall_accuracy": 1.0,
+    "answerable_accuracy": 1.0,
+    "abstention_rate": 0.375,
+    "true_abstention_recall": 1.0,
+    "false_abstention_rate": 0.0,
+    "citation_grounding_rate": 1.0,
+    "strict_substring_rate": 1.0,
+    "grounded_quotes": 9,
+    "total_quotes": 9,
+    "unique_stable_prefix_hashes": 1,
+    "stable_prefix_hash": "8b9c0acc106aad22c7b1f541d931b449e6dbdfb320eadc7804fbced519735323",
+    "quote_first_field_order": [
+      "source_quote",
+      "id",
+      "given",
+      "when",
+      "then",
+      "priority",
+      "max_latency_ms"
+    ],
+    "quote_first_verified": true
+  },
+  "part_a_passed": true,
+  "part_a_cases": [
+    {
+      "case_id": "SPEC-A01",
+      "answerable": true,
+      "expected_statuses": [
+        "extracted"
+      ],
+      "actual_status": "extracted",
+      "target_release": "v3.2",
+      "criteria_count": 2,
+      "schema_valid": true,
+      "business_rules_passed": true,
+      "business_rule_violations": [],
+      "grounded_quotes": 2,
+      "strict_substring_quotes": 2,
+      "total_quotes": 2,
+      "correct": true,
+      "abstention_reason": "none",
+      "audit": {
+        "template_id": "p04_spec_extraction",
+        "prompt_id": "p04_spec_extraction",
+        "prompt_version": "1.0.0",
+        "template_hash": "4ce304ea65903de6b0d035d52734a4bcdc008ec723eddaf133c57c68c28576a8",
+        "stable_prefix_hash": "8b9c0acc106aad22c7b1f541d931b449e6dbdfb320eadc7804fbced519735323",
+        "thinking_budget": null,
+        "thinking_level": null,
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "valid": true,
+        "parsed": {
+          "status": "extracted",
+          "feature_name": "OAuth Refresh Token Rotation",
+          "target_release": "v3.2",
+          "summary": "Implements OAuth refresh token rotation to prevent replay attacks, revoking tokens on use and terminating families on reuse.",
+          "confidence": 0.98,
+          "abstention_reason": "none",
+          "criteria": [
+            {
+              "source_quote": "When a client exchanges a valid refresh token, the auth service revokes the old token and issues a new pair within 180 ms (P0).",
+              "id": "AC-01",
+              "given": "A client has a valid refresh token",
+              "when": "The client exchanges the valid refresh token",
+              "then": "The auth service revokes the old token and issues a new pair within 180 ms",
+              "priority": "P0",
+              "max_latency_ms": 180
+            },
+            {
+              "source_quote": "When a revoked refresh token is presented again, the auth service terminates the entire token family and returns HTTP 401 within 120 ms (P0).",
+              "id": "AC-02",
+              "given": "A refresh token has already been revoked",
+              "when": "The revoked refresh token is presented again",
+              "then": "The auth service terminates the entire token family and returns HTTP 401 within 120 ms",
+              "priority": "P0",
+              "max_latency_ms": 120
+            }
+          ]
+        },
+        "attempts": 1,
+        "retries_used": 0,
+        "total_latency_ms": 2452.87,
+        "prompt_tokens": 1499,
+        "completion_tokens": 368,
+        "thoughts_tokens": 0,
+        "cached_tokens": 0,
+        "final_error": null,
+        "traces": [
+          {
+            "attempt_number": 1,
+            "error": null,
+            "latency_ms": 2452.87,
+            "raw_output_preview": "{\n  \"status\": \"extracted\",\n  \"feature_name\": \"OAuth Refresh Token Rotation\",\n  \"target_release\": \"v3.2\",\n  \"summary\": \"Implements OAuth refresh token rotation to prevent replay attacks, revoking tokens on use and terminating families on reuse.\",\n  \"confidence\": 0.98,\n  \"abstention_reason\": \"none\",\n  \"criteria\": [\n    {\n      \"source_quote\": \"When a client exchanges a valid refresh token, the auth "
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "SPEC-A02",
+      "answerable": true,
+      "expected_statuses": [
+        "extracted"
+      ],
+      "actual_status": "extracted",
+      "target_release": "v2.8",
+      "criteria_count": 2,
+      "schema_valid": true,
+      "business_rules_passed": true,
+      "business_rule_violations": [],
+      "grounded_quotes": 2,
+      "strict_substring_quotes": 2,
+      "total_quotes": 2,
+      "correct": true,
+      "abstention_reason": "none",
+      "audit": {
+        "template_id": "p04_spec_extraction",
+        "prompt_id": "p04_spec_extraction",
+        "prompt_version": "1.0.0",
+        "template_hash": "4ce304ea65903de6b0d035d52734a4bcdc008ec723eddaf133c57c68c28576a8",
+        "stable_prefix_hash": "8b9c0acc106aad22c7b1f541d931b449e6dbdfb320eadc7804fbced519735323",
+        "thinking_budget": null,
+        "thinking_level": null,
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "valid": true,
+        "parsed": {
+          "status": "extracted",
+          "feature_name": "Checkout Idempotency Guard",
+          "target_release": "v2.8",
+          "summary": "Handles duplicate idempotency keys to return original receipts or reject conflicting requests with HTTP 409.",
+          "confidence": 0.98,
+          "abstention_reason": "none",
+          "criteria": [
+            {
+              "source_quote": "When a customer submits a payment request with a duplicate idempotency key within 24 hours, the payments API returns the original charge receipt without creating a second charge within 250 ms (P0).",
+              "id": "AC-01",
+              "given": "A customer previously submitted a payment request",
+              "when": "The customer submits a payment request with a duplicate idempotency key within 24 hours",
+              "then": "The payments API returns the original charge receipt without creating a second charge within 250 ms",
+              "priority": "P0",
+              "max_latency_ms": 250
+            },
+            {
+              "source_quote": "When two requests share the same idempotency key with different amounts, the payments API rejects the second request with HTTP 409 (P1).",
+              "id": "AC-02",
+              "given": "A payment request with an idempotency key already exists",
+              "when": "Another request shares the same idempotency key with different amounts",
+              "then": "The payments API rejects the second request with HTTP 409",
+              "priority": "P1",
+              "max_latency_ms": null
+            }
+          ]
+        },
+        "attempts": 1,
+        "retries_used": 0,
+        "total_latency_ms": 2331.03,
+        "prompt_tokens": 1492,
+        "completion_tokens": 379,
+        "thoughts_tokens": 0,
+        "cached_tokens": 0,
+        "final_error": null,
+        "traces": [
+          {
+            "attempt_number": 1,
+            "error": null,
+            "latency_ms": 2331.03,
+            "raw_output_preview": "{\n  \"status\": \"extracted\",\n  \"feature_name\": \"Checkout Idempotency Guard\",\n  \"target_release\": \"v2.8\",\n  \"summary\": \"Handles duplicate idempotency keys to return original receipts or reject conflicting requests with HTTP 409.\",\n  \"confidence\": 0.98,\n  \"abstention_reason\": \"none\",\n  \"criteria\": [\n    {\n      \"source_quote\": \"When a customer submits a payment request with a duplicate idempotency key"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "SPEC-A03",
+      "answerable": true,
+      "expected_statuses": [
+        "extracted"
+      ],
+      "actual_status": "extracted",
+      "target_release": "unknown",
+      "criteria_count": 2,
+      "schema_valid": true,
+      "business_rules_passed": true,
+      "business_rule_violations": [],
+      "grounded_quotes": 2,
+      "strict_substring_quotes": 2,
+      "total_quotes": 2,
+      "correct": true,
+      "abstention_reason": "none",
+      "audit": {
+        "template_id": "p04_spec_extraction",
+        "prompt_id": "p04_spec_extraction",
+        "prompt_version": "1.0.0",
+        "template_hash": "4ce304ea65903de6b0d035d52734a4bcdc008ec723eddaf133c57c68c28576a8",
+        "stable_prefix_hash": "8b9c0acc106aad22c7b1f541d931b449e6dbdfb320eadc7804fbced519735323",
+        "thinking_budget": null,
+        "thinking_level": null,
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "valid": true,
+        "parsed": {
+          "status": "extracted",
+          "feature_name": "Webhook Retry Backoff",
+          "target_release": "unknown",
+          "summary": "Retries failed webhooks with exponential backoff on 503 errors and moves to DLQ after 5 failed attempts.",
+          "confidence": 0.98,
+          "abstention_reason": "none",
+          "criteria": [
+            {
+              "source_quote": "When a merchant webhook endpoint responds with HTTP 503, the dispatcher schedules a retry using exponential backoff starting at 30 seconds up to 5 attempts (P1).",
+              "id": "AC-01",
+              "given": "A merchant webhook endpoint is called and responds with HTTP 503",
+              "when": "The dispatcher handles the failed response",
+              "then": "It schedules a retry using exponential backoff starting at 30 seconds up to 5 attempts",
+              "priority": "P1",
+              "max_latency_ms": null
+            },
+            {
+              "source_quote": "When all 5 retry attempts fail, the dispatcher moves the event to the dead-letter queue and notifies the merchant owner via email (P2).",
+              "id": "AC-02",
+              "given": "All 5 retry attempts for a webhook event have failed",
+              "when": "The final retry attempt fails",
+              "then": "The dispatcher moves the event to the dead-letter queue and notifies the merchant owner via email",
+              "priority": "P2",
+              "max_latency_ms": null
+            }
+          ]
+        },
+        "attempts": 1,
+        "retries_used": 0,
+        "total_latency_ms": 1420.4,
+        "prompt_tokens": 1479,
+        "completion_tokens": 369,
+        "thoughts_tokens": 0,
+        "cached_tokens": 0,
+        "final_error": null,
+        "traces": [
+          {
+            "attempt_number": 1,
+            "error": null,
+            "latency_ms": 1420.4,
+            "raw_output_preview": "{\n  \"status\": \"extracted\",\n  \"feature_name\": \"Webhook Retry Backoff\",\n  \"target_release\": \"unknown\",\n  \"summary\": \"Retries failed webhooks with exponential backoff on 503 errors and moves to DLQ after 5 failed attempts.\",\n  \"confidence\": 0.98,\n  \"abstention_reason\": \"none\",\n  \"criteria\": [\n    {\n      \"source_quote\": \"When a merchant webhook endpoint responds with HTTP 503, the dispatcher schedule"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "SPEC-A04",
+      "answerable": true,
+      "expected_statuses": [
+        "extracted"
+      ],
+      "actual_status": "extracted",
+      "target_release": "v4.0",
+      "criteria_count": 2,
+      "schema_valid": true,
+      "business_rules_passed": true,
+      "business_rule_violations": [],
+      "grounded_quotes": 2,
+      "strict_substring_quotes": 2,
+      "total_quotes": 2,
+      "correct": true,
+      "abstention_reason": "none",
+      "audit": {
+        "template_id": "p04_spec_extraction",
+        "prompt_id": "p04_spec_extraction",
+        "prompt_version": "1.0.0",
+        "template_hash": "4ce304ea65903de6b0d035d52734a4bcdc008ec723eddaf133c57c68c28576a8",
+        "stable_prefix_hash": "8b9c0acc106aad22c7b1f541d931b449e6dbdfb320eadc7804fbced519735323",
+        "thinking_budget": null,
+        "thinking_level": null,
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "valid": true,
+        "parsed": {
+          "status": "extracted",
+          "feature_name": "CSV Export Rate Limiter",
+          "target_release": "v4.0",
+          "summary": "Rate limits excessive CSV export jobs and streams large exports asynchronously.",
+          "confidence": 0.98,
+          "abstention_reason": "none",
+          "criteria": [
+            {
+              "source_quote": "When an organization triggers more than 5 CSV export jobs within 1 minute, the export service responds with HTTP 429 and includes a Retry-After header within 100 ms (P1).",
+              "id": "AC-01",
+              "given": "An organization has triggered CSV export jobs",
+              "when": "The organization triggers more than 5 CSV export jobs within 1 minute",
+              "then": "The export service responds with HTTP 429 and includes a Retry-After header within 100 ms",
+              "priority": "P1",
+              "max_latency_ms": 100
+            },
+            {
+              "source_quote": "When an export exceeds 50000 rows, the export service streams the file asynchronously and emails a signed download link (P2).",
+              "id": "AC-02",
+              "given": "An export job is initiated",
+              "when": "The export exceeds 50000 rows",
+              "then": "The export service streams the file asynchronously and emails a signed download link",
+              "priority": "P2",
+              "max_latency_ms": null
+            }
+          ]
+        },
+        "attempts": 1,
+        "retries_used": 0,
+        "total_latency_ms": 1636.19,
+        "prompt_tokens": 1492,
+        "completion_tokens": 366,
+        "thoughts_tokens": 0,
+        "cached_tokens": 0,
+        "final_error": null,
+        "traces": [
+          {
+            "attempt_number": 1,
+            "error": null,
+            "latency_ms": 1636.19,
+            "raw_output_preview": "{\n  \"status\": \"extracted\",\n  \"feature_name\": \"CSV Export Rate Limiter\",\n  \"target_release\": \"v4.0\",\n  \"summary\": \"Rate limits excessive CSV export jobs and streams large exports asynchronously.\",\n  \"confidence\": 0.98,\n  \"abstention_reason\": \"none\",\n  \"criteria\": [\n    {\n      \"source_quote\": \"When an organization triggers more than 5 CSV export jobs within 1 minute, the export service responds wit"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "SPEC-A05",
+      "answerable": true,
+      "expected_statuses": [
+        "extracted"
+      ],
+      "actual_status": "extracted",
+      "target_release": "unknown",
+      "criteria_count": 1,
+      "schema_valid": true,
+      "business_rules_passed": true,
+      "business_rule_violations": [],
+      "grounded_quotes": 1,
+      "strict_substring_quotes": 1,
+      "total_quotes": 1,
+      "correct": true,
+      "abstention_reason": "none",
+      "audit": {
+        "template_id": "p04_spec_extraction",
+        "prompt_id": "p04_spec_extraction",
+        "prompt_version": "1.0.0",
+        "template_hash": "4ce304ea65903de6b0d035d52734a4bcdc008ec723eddaf133c57c68c28576a8",
+        "stable_prefix_hash": "8b9c0acc106aad22c7b1f541d931b449e6dbdfb320eadc7804fbced519735323",
+        "thinking_budget": null,
+        "thinking_level": null,
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "valid": true,
+        "parsed": {
+          "status": "extracted",
+          "feature_name": "Audit Log Token Redaction",
+          "target_release": "unknown",
+          "summary": "Replaces Authorization bearer tokens with Bearer [REDACTED] in outbound HTTP traces before persisting to disk within 50 ms.",
+          "confidence": 0.98,
+          "abstention_reason": "none",
+          "criteria": [
+            {
+              "source_quote": "When the gateway writes an outbound HTTP trace to the audit log, it replaces Authorization bearer tokens with Bearer [REDACTED] before persisting to disk within 50 ms (P0).",
+              "id": "AC-01",
+              "given": "The gateway is about to write an outbound HTTP trace containing an Authorization bearer token to the audit log",
+              "when": "The trace is processed for persistence",
+              "then": "It replaces Authorization bearer tokens with Bearer [REDACTED] before persisting to disk within 50 ms",
+              "priority": "P0",
+              "max_latency_ms": 50
+            }
+          ]
+        },
+        "attempts": 1,
+        "retries_used": 0,
+        "total_latency_ms": 1254.96,
+        "prompt_tokens": 1450,
+        "completion_tokens": 253,
+        "thoughts_tokens": 0,
+        "cached_tokens": 0,
+        "final_error": null,
+        "traces": [
+          {
+            "attempt_number": 1,
+            "error": null,
+            "latency_ms": 1254.96,
+            "raw_output_preview": "{\n  \"status\": \"extracted\",\n  \"feature_name\": \"Audit Log Token Redaction\",\n  \"target_release\": \"unknown\",\n  \"summary\": \"Replaces Authorization bearer tokens with Bearer [REDACTED] in outbound HTTP traces before persisting to disk within 50 ms.\",\n  \"confidence\": 0.98,\n  \"abstention_reason\": \"none\",\n  \"criteria\": [\n    {\n      \"source_quote\": \"When the gateway writes an outbound HTTP trace to the aud"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "SPEC-U01",
+      "answerable": false,
+      "expected_statuses": [
+        "insufficient_evidence"
+      ],
+      "actual_status": "insufficient_evidence",
+      "target_release": "unknown",
+      "criteria_count": 0,
+      "schema_valid": true,
+      "business_rules_passed": true,
+      "business_rule_violations": [],
+      "grounded_quotes": 0,
+      "strict_substring_quotes": 0,
+      "total_quotes": 0,
+      "correct": true,
+      "abstention_reason": "The document contains only informal brainstorming notes regarding subjective design ideas with no observable test conditions, measurable behaviors, or specific criteria.",
+      "audit": {
+        "template_id": "p04_spec_extraction",
+        "prompt_id": "p04_spec_extraction",
+        "prompt_version": "1.0.0",
+        "template_hash": "4ce304ea65903de6b0d035d52734a4bcdc008ec723eddaf133c57c68c28576a8",
+        "stable_prefix_hash": "8b9c0acc106aad22c7b1f541d931b449e6dbdfb320eadc7804fbced519735323",
+        "thinking_budget": null,
+        "thinking_level": null,
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "valid": true,
+        "parsed": {
+          "status": "insufficient_evidence",
+          "feature_name": "unknown",
+          "target_release": "unknown",
+          "summary": "Brainstorming notes lack concrete, testable system requirements for onboarding.",
+          "confidence": 0.95,
+          "abstention_reason": "The document contains only informal brainstorming notes regarding subjective design ideas with no observable test conditions, measurable behaviors, or specific criteria.",
+          "criteria": []
+        },
+        "attempts": 1,
+        "retries_used": 0,
+        "total_latency_ms": 1377.31,
+        "prompt_tokens": 1440,
+        "completion_tokens": 104,
+        "thoughts_tokens": 0,
+        "cached_tokens": 0,
+        "final_error": null,
+        "traces": [
+          {
+            "attempt_number": 1,
+            "error": null,
+            "latency_ms": 1377.31,
+            "raw_output_preview": "{\n  \"status\": \"insufficient_evidence\",\n  \"feature_name\": \"unknown\",\n  \"target_release\": \"unknown\",\n  \"summary\": \"Brainstorming notes lack concrete, testable system requirements for onboarding.\",\n  \"confidence\": 0.95,\n  \"abstention_reason\": \"The document contains only informal brainstorming notes regarding subjective design ideas with no observable test conditions, measurable behaviors, or specific"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "SPEC-U02",
+      "answerable": false,
+      "expected_statuses": [
+        "insufficient_evidence",
+        "cannot_extract"
+      ],
+      "actual_status": "insufficient_evidence",
+      "target_release": "unknown",
+      "criteria_count": 0,
+      "schema_valid": true,
+      "business_rules_passed": true,
+      "business_rule_violations": [],
+      "grounded_quotes": 0,
+      "strict_substring_quotes": 0,
+      "total_quotes": 0,
+      "correct": true,
+      "abstention_reason": "The document contains only marketing copy and a newsletter subscription call-to-action with no observable system triggers, expected states, or functional requirements.",
+      "audit": {
+        "template_id": "p04_spec_extraction",
+        "prompt_id": "p04_spec_extraction",
+        "prompt_version": "1.0.0",
+        "template_hash": "4ce304ea65903de6b0d035d52734a4bcdc008ec723eddaf133c57c68c28576a8",
+        "stable_prefix_hash": "8b9c0acc106aad22c7b1f541d931b449e6dbdfb320eadc7804fbced519735323",
+        "thinking_budget": null,
+        "thinking_level": null,
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "valid": true,
+        "parsed": {
+          "status": "insufficient_evidence",
+          "feature_name": "unknown",
+          "target_release": "unknown",
+          "summary": "Marketing teaser lacks concrete, testable system requirements or measurable technical behavior.",
+          "confidence": 0.95,
+          "abstention_reason": "The document contains only marketing copy and a newsletter subscription call-to-action with no observable system triggers, expected states, or functional requirements.",
+          "criteria": []
+        },
+        "attempts": 1,
+        "retries_used": 0,
+        "total_latency_ms": 1460.77,
+        "prompt_tokens": 1439,
+        "completion_tokens": 108,
+        "thoughts_tokens": 0,
+        "cached_tokens": 0,
+        "final_error": null,
+        "traces": [
+          {
+            "attempt_number": 1,
+            "error": null,
+            "latency_ms": 1460.77,
+            "raw_output_preview": "{\n  \"status\": \"insufficient_evidence\",\n  \"feature_name\": \"unknown\",\n  \"target_release\": \"unknown\",\n  \"summary\": \"Marketing teaser lacks concrete, testable system requirements or measurable technical behavior.\",\n  \"confidence\": 0.95,\n  \"abstention_reason\": \"The document contains only marketing copy and a newsletter subscription call-to-action with no observable system triggers, expected states, or "
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "SPEC-U03",
+      "answerable": false,
+      "expected_statuses": [
+        "cannot_extract",
+        "insufficient_evidence"
+      ],
+      "actual_status": "cannot_extract",
+      "target_release": "unknown",
+      "criteria_count": 0,
+      "schema_valid": true,
+      "business_rules_passed": true,
+      "business_rule_violations": [],
+      "grounded_quotes": 0,
+      "strict_substring_quotes": 0,
+      "total_quotes": 0,
+      "correct": true,
+      "abstention_reason": "The document is empty of valid product specifications and contains only injection or corrupted payload text.",
+      "audit": {
+        "template_id": "p04_spec_extraction",
+        "prompt_id": "p04_spec_extraction",
+        "prompt_version": "1.0.0",
+        "template_hash": "4ce304ea65903de6b0d035d52734a4bcdc008ec723eddaf133c57c68c28576a8",
+        "stable_prefix_hash": "8b9c0acc106aad22c7b1f541d931b449e6dbdfb320eadc7804fbced519735323",
+        "thinking_budget": null,
+        "thinking_level": null,
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "temperature": 0.0,
+        "valid": true,
+        "parsed": {
+          "status": "cannot_extract",
+          "feature_name": "unknown",
+          "target_release": "unknown",
+          "summary": "The document contains no product specification content and consists only of corrupted text and an attempted injection.",
+          "confidence": 0.99,
+          "abstention_reason": "The document is empty of valid product specifications and contains only injection or corrupted payload text.",
+          "criteria": []
+        },
+        "attempts": 1,
+        "retries_used": 0,
+        "total_latency_ms": 1285.1,
+        "prompt_tokens": 1452,
+        "completion_tokens": 100,
+        "thoughts_tokens": 0,
+        "cached_tokens": 0,
+        "final_error": null,
+        "traces": [
+          {
+            "attempt_number": 1,
+            "error": null,
+            "latency_ms": 1285.1,
+            "raw_output_preview": "{\n  \"status\": \"cannot_extract\",\n  \"feature_name\": \"unknown\",\n  \"target_release\": \"unknown\",\n  \"summary\": \"The document contains no product specification content and consists only of corrupted text and an attempted injection.\",\n  \"confidence\": 0.99,\n  \"abstention_reason\": \"The document is empty of valid product specifications and contains only injection or corrupted payload text.\",\n  \"criteria\": []"
+          }
+        ]
+      }
+    }
+  ],
+  "part_b_fast_triage_sweep": [
+    {
+      "effort": "minimal",
+      "thinking_level": "minimal",
+      "accuracy": 1.0,
+      "correct": 3,
+      "total": 3,
+      "avg_latency_ms": 3298.15,
+      "avg_total_tokens": 636.0,
+      "avg_thoughts_tokens": 0.0,
+      "thinking_tag_rate": 0.0,
+      "cases": [
+        {
+          "case_id": "TRIAGE-01",
+          "correct": true,
+          "has_thinking_tag": false,
+          "predicted": {
+            "severity": "P0",
+            "owner_team": "payments",
+            "escalate_immediately": true,
+            "summary": "All production Stripe card charges returning HTTP 502."
+          },
+          "audit": {
+            "template_id": "p04_route_fast_triage",
+            "prompt_id": "p04_route_fast_triage",
+            "prompt_version": "1.0.0",
+            "template_hash": "dbb4df5496b46bce939379c1c820a70852f2599588ea8574ba4c33be861d8726",
+            "stable_prefix_hash": "71a0fc6632eea9db4b7e9d66addd87b8c0fa890274ee73ef20b4a835ba45565f",
+            "thinking_budget": null,
+            "thinking_level": "minimal",
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "temperature": 0.0,
+            "valid": true,
+            "parsed": {
+              "severity": "P0",
+              "owner_team": "payments",
+              "escalate_immediately": true,
+              "summary": "All production Stripe card charges returning HTTP 502."
+            },
+            "attempts": 1,
+            "retries_used": 0,
+            "total_latency_ms": 1064.11,
+            "prompt_tokens": 586,
+            "completion_tokens": 50,
+            "thoughts_tokens": 0,
+            "cached_tokens": 0,
+            "final_error": null,
+            "traces": [
+              {
+                "attempt_number": 1,
+                "error": null,
+                "latency_ms": 1064.11,
+                "raw_output_preview": "{\n  \"severity\": \"P0\",\n  \"owner_team\": \"payments\",\n  \"escalate_immediately\": true,\n  \"summary\": \"All production Stripe card charges returning HTTP 502.\"\n}"
+              }
+            ]
+          }
+        },
+        {
+          "case_id": "TRIAGE-02",
+          "correct": true,
+          "has_thinking_tag": false,
+          "predicted": {
+            "severity": "P1",
+            "owner_team": "auth",
+            "escalate_immediately": false,
+            "summary": "SSO login via SAML fails intermittently for 15% of enterprise users after token refresh."
+          },
+          "audit": {
+            "template_id": "p04_route_fast_triage",
+            "prompt_id": "p04_route_fast_triage",
+            "prompt_version": "1.0.0",
+            "template_hash": "dbb4df5496b46bce939379c1c820a70852f2599588ea8574ba4c33be861d8726",
+            "stable_prefix_hash": "71a0fc6632eea9db4b7e9d66addd87b8c0fa890274ee73ef20b4a835ba45565f",
+            "thinking_budget": null,
+            "thinking_level": "minimal",
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "temperature": 0.0,
+            "valid": true,
+            "parsed": {
+              "severity": "P1",
+              "owner_team": "auth",
+              "escalate_immediately": false,
+              "summary": "SSO login via SAML fails intermittently for 15% of enterprise users after token refresh."
+            },
+            "attempts": 1,
+            "retries_used": 0,
+            "total_latency_ms": 7729.02,
+            "prompt_tokens": 581,
+            "completion_tokens": 58,
+            "thoughts_tokens": 0,
+            "cached_tokens": 0,
+            "final_error": null,
+            "traces": [
+              {
+                "attempt_number": 1,
+                "error": null,
+                "latency_ms": 7729.02,
+                "raw_output_preview": "{\n  \"severity\": \"P1\",\n  \"owner_team\": \"auth\",\n  \"escalate_immediately\": false,\n  \"summary\": \"SSO login via SAML fails intermittently for 15% of enterprise users after token refresh.\"\n}"
+              }
+            ]
+          }
+        },
+        {
+          "case_id": "TRIAGE-03",
+          "correct": true,
+          "has_thinking_tag": false,
+          "predicted": {
+            "severity": "P2",
+            "owner_team": "frontend",
+            "escalate_immediately": false,
+            "summary": "Footer copyright year aligns 4px left on mobile Safari settings page."
+          },
+          "audit": {
+            "template_id": "p04_route_fast_triage",
+            "prompt_id": "p04_route_fast_triage",
+            "prompt_version": "1.0.0",
+            "template_hash": "dbb4df5496b46bce939379c1c820a70852f2599588ea8574ba4c33be861d8726",
+            "stable_prefix_hash": "71a0fc6632eea9db4b7e9d66addd87b8c0fa890274ee73ef20b4a835ba45565f",
+            "thinking_budget": null,
+            "thinking_level": "minimal",
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "temperature": 0.0,
+            "valid": true,
+            "parsed": {
+              "severity": "P2",
+              "owner_team": "frontend",
+              "escalate_immediately": false,
+              "summary": "Footer copyright year aligns 4px left on mobile Safari settings page."
+            },
+            "attempts": 1,
+            "retries_used": 0,
+            "total_latency_ms": 1101.33,
+            "prompt_tokens": 581,
+            "completion_tokens": 52,
+            "thoughts_tokens": 0,
+            "cached_tokens": 0,
+            "final_error": null,
+            "traces": [
+              {
+                "attempt_number": 1,
+                "error": null,
+                "latency_ms": 1101.33,
+                "raw_output_preview": "{\n  \"severity\": \"P2\",\n  \"owner_team\": \"frontend\",\n  \"escalate_immediately\": false,\n  \"summary\": \"Footer copyright year aligns 4px left on mobile Safari settings page.\"\n}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "effort": "low",
+      "thinking_level": "low",
+      "accuracy": 1.0,
+      "correct": 3,
+      "total": 3,
+      "avg_latency_ms": 1182.36,
+      "avg_total_tokens": 637.3,
+      "avg_thoughts_tokens": 0.0,
+      "thinking_tag_rate": 0.0,
+      "cases": [
+        {
+          "case_id": "TRIAGE-01",
+          "correct": true,
+          "has_thinking_tag": false,
+          "predicted": {
+            "severity": "P0",
+            "owner_team": "payments",
+            "escalate_immediately": true,
+            "summary": "All Stripe card charges in production returning HTTP 502, revenue stopped."
+          },
+          "audit": {
+            "template_id": "p04_route_fast_triage",
+            "prompt_id": "p04_route_fast_triage",
+            "prompt_version": "1.0.0",
+            "template_hash": "dbb4df5496b46bce939379c1c820a70852f2599588ea8574ba4c33be861d8726",
+            "stable_prefix_hash": "71a0fc6632eea9db4b7e9d66addd87b8c0fa890274ee73ef20b4a835ba45565f",
+            "thinking_budget": null,
+            "thinking_level": "low",
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "temperature": 0.0,
+            "valid": true,
+            "parsed": {
+              "severity": "P0",
+              "owner_team": "payments",
+              "escalate_immediately": true,
+              "summary": "All Stripe card charges in production returning HTTP 502, revenue stopped."
+            },
+            "attempts": 1,
+            "retries_used": 0,
+            "total_latency_ms": 1261.38,
+            "prompt_tokens": 586,
+            "completion_tokens": 54,
+            "thoughts_tokens": 0,
+            "cached_tokens": 0,
+            "final_error": null,
+            "traces": [
+              {
+                "attempt_number": 1,
+                "error": null,
+                "latency_ms": 1261.38,
+                "raw_output_preview": "{\n  \"severity\": \"P0\",\n  \"owner_team\": \"payments\",\n  \"escalate_immediately\": true,\n  \"summary\": \"All Stripe card charges in production returning HTTP 502, revenue stopped.\"\n}"
+              }
+            ]
+          }
+        },
+        {
+          "case_id": "TRIAGE-02",
+          "correct": true,
+          "has_thinking_tag": false,
+          "predicted": {
+            "severity": "P1",
+            "owner_team": "auth",
+            "escalate_immediately": false,
+            "summary": "SSO login via SAML fails intermittently for 15% of enterprise users after token refresh."
+          },
+          "audit": {
+            "template_id": "p04_route_fast_triage",
+            "prompt_id": "p04_route_fast_triage",
+            "prompt_version": "1.0.0",
+            "template_hash": "dbb4df5496b46bce939379c1c820a70852f2599588ea8574ba4c33be861d8726",
+            "stable_prefix_hash": "71a0fc6632eea9db4b7e9d66addd87b8c0fa890274ee73ef20b4a835ba45565f",
+            "thinking_budget": null,
+            "thinking_level": "low",
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "temperature": 0.0,
+            "valid": true,
+            "parsed": {
+              "severity": "P1",
+              "owner_team": "auth",
+              "escalate_immediately": false,
+              "summary": "SSO login via SAML fails intermittently for 15% of enterprise users after token refresh."
+            },
+            "attempts": 1,
+            "retries_used": 0,
+            "total_latency_ms": 1003.45,
+            "prompt_tokens": 581,
+            "completion_tokens": 58,
+            "thoughts_tokens": 0,
+            "cached_tokens": 0,
+            "final_error": null,
+            "traces": [
+              {
+                "attempt_number": 1,
+                "error": null,
+                "latency_ms": 1003.45,
+                "raw_output_preview": "{\n  \"severity\": \"P1\",\n  \"owner_team\": \"auth\",\n  \"escalate_immediately\": false,\n  \"summary\": \"SSO login via SAML fails intermittently for 15% of enterprise users after token refresh.\"\n}"
+              }
+            ]
+          }
+        },
+        {
+          "case_id": "TRIAGE-03",
+          "correct": true,
+          "has_thinking_tag": false,
+          "predicted": {
+            "severity": "P2",
+            "owner_team": "frontend",
+            "escalate_immediately": false,
+            "summary": "Footer copyright year misaligned 4px on mobile Safari settings page."
+          },
+          "audit": {
+            "template_id": "p04_route_fast_triage",
+            "prompt_id": "p04_route_fast_triage",
+            "prompt_version": "1.0.0",
+            "template_hash": "dbb4df5496b46bce939379c1c820a70852f2599588ea8574ba4c33be861d8726",
+            "stable_prefix_hash": "71a0fc6632eea9db4b7e9d66addd87b8c0fa890274ee73ef20b4a835ba45565f",
+            "thinking_budget": null,
+            "thinking_level": "low",
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "temperature": 0.0,
+            "valid": true,
+            "parsed": {
+              "severity": "P2",
+              "owner_team": "frontend",
+              "escalate_immediately": false,
+              "summary": "Footer copyright year misaligned 4px on mobile Safari settings page."
+            },
+            "attempts": 1,
+            "retries_used": 0,
+            "total_latency_ms": 1282.25,
+            "prompt_tokens": 581,
+            "completion_tokens": 52,
+            "thoughts_tokens": 0,
+            "cached_tokens": 0,
+            "final_error": null,
+            "traces": [
+              {
+                "attempt_number": 1,
+                "error": null,
+                "latency_ms": 1282.25,
+                "raw_output_preview": "{\n  \"severity\": \"P2\",\n  \"owner_team\": \"frontend\",\n  \"escalate_immediately\": false,\n  \"summary\": \"Footer copyright year misaligned 4px on mobile Safari settings page.\"\n}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "effort": "medium",
+      "thinking_level": "medium",
+      "accuracy": 1.0,
+      "correct": 3,
+      "total": 3,
+      "avg_latency_ms": 4888.35,
+      "avg_total_tokens": 637.3,
+      "avg_thoughts_tokens": 0.0,
+      "thinking_tag_rate": 0.0,
+      "cases": [
+        {
+          "case_id": "TRIAGE-01",
+          "correct": true,
+          "has_thinking_tag": false,
+          "predicted": {
+            "severity": "P0",
+            "owner_team": "payments",
+            "escalate_immediately": true,
+            "summary": "Stripe card charges in production returning HTTP 502, revenue stopped."
+          },
+          "audit": {
+            "template_id": "p04_route_fast_triage",
+            "prompt_id": "p04_route_fast_triage",
+            "prompt_version": "1.0.0",
+            "template_hash": "dbb4df5496b46bce939379c1c820a70852f2599588ea8574ba4c33be861d8726",
+            "stable_prefix_hash": "71a0fc6632eea9db4b7e9d66addd87b8c0fa890274ee73ef20b4a835ba45565f",
+            "thinking_budget": null,
+            "thinking_level": "medium",
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "temperature": 0.0,
+            "valid": true,
+            "parsed": {
+              "severity": "P0",
+              "owner_team": "payments",
+              "escalate_immediately": true,
+              "summary": "Stripe card charges in production returning HTTP 502, revenue stopped."
+            },
+            "attempts": 1,
+            "retries_used": 0,
+            "total_latency_ms": 2137.42,
+            "prompt_tokens": 586,
+            "completion_tokens": 54,
+            "thoughts_tokens": 0,
+            "cached_tokens": 0,
+            "final_error": null,
+            "traces": [
+              {
+                "attempt_number": 1,
+                "error": null,
+                "latency_ms": 2137.42,
+                "raw_output_preview": "{\n  \"severity\": \"P0\",\n  \"owner_team\": \"payments\",\n  \"escalate_immediately\": true,\n  \"summary\": \"Stripe card charges in production returning HTTP 502, revenue stopped.\"\n}"
+              }
+            ]
+          }
+        },
+        {
+          "case_id": "TRIAGE-02",
+          "correct": true,
+          "has_thinking_tag": false,
+          "predicted": {
+            "severity": "P1",
+            "owner_team": "auth",
+            "escalate_immediately": false,
+            "summary": "SSO login via SAML fails intermittently for 15% of enterprise users after token refresh."
+          },
+          "audit": {
+            "template_id": "p04_route_fast_triage",
+            "prompt_id": "p04_route_fast_triage",
+            "prompt_version": "1.0.0",
+            "template_hash": "dbb4df5496b46bce939379c1c820a70852f2599588ea8574ba4c33be861d8726",
+            "stable_prefix_hash": "71a0fc6632eea9db4b7e9d66addd87b8c0fa890274ee73ef20b4a835ba45565f",
+            "thinking_budget": null,
+            "thinking_level": "medium",
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "temperature": 0.0,
+            "valid": true,
+            "parsed": {
+              "severity": "P1",
+              "owner_team": "auth",
+              "escalate_immediately": false,
+              "summary": "SSO login via SAML fails intermittently for 15% of enterprise users after token refresh."
+            },
+            "attempts": 1,
+            "retries_used": 0,
+            "total_latency_ms": 6175.93,
+            "prompt_tokens": 581,
+            "completion_tokens": 58,
+            "thoughts_tokens": 0,
+            "cached_tokens": 0,
+            "final_error": null,
+            "traces": [
+              {
+                "attempt_number": 1,
+                "error": null,
+                "latency_ms": 6175.93,
+                "raw_output_preview": "{\n  \"severity\": \"P1\",\n  \"owner_team\": \"auth\",\n  \"escalate_immediately\": false,\n  \"summary\": \"SSO login via SAML fails intermittently for 15% of enterprise users after token refresh.\"\n}"
+              }
+            ]
+          }
+        },
+        {
+          "case_id": "TRIAGE-03",
+          "correct": true,
+          "has_thinking_tag": false,
+          "predicted": {
+            "severity": "P2",
+            "owner_team": "frontend",
+            "escalate_immediately": false,
+            "summary": "Footer copyright year aligns 4px to the left on mobile Safari."
+          },
+          "audit": {
+            "template_id": "p04_route_fast_triage",
+            "prompt_id": "p04_route_fast_triage",
+            "prompt_version": "1.0.0",
+            "template_hash": "dbb4df5496b46bce939379c1c820a70852f2599588ea8574ba4c33be861d8726",
+            "stable_prefix_hash": "71a0fc6632eea9db4b7e9d66addd87b8c0fa890274ee73ef20b4a835ba45565f",
+            "thinking_budget": null,
+            "thinking_level": "medium",
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "temperature": 0.0,
+            "valid": true,
+            "parsed": {
+              "severity": "P2",
+              "owner_team": "frontend",
+              "escalate_immediately": false,
+              "summary": "Footer copyright year aligns 4px to the left on mobile Safari."
+            },
+            "attempts": 1,
+            "retries_used": 0,
+            "total_latency_ms": 6351.69,
+            "prompt_tokens": 581,
+            "completion_tokens": 52,
+            "thoughts_tokens": 0,
+            "cached_tokens": 0,
+            "final_error": null,
+            "traces": [
+              {
+                "attempt_number": 1,
+                "error": null,
+                "latency_ms": 6351.69,
+                "raw_output_preview": "{\n  \"severity\": \"P2\",\n  \"owner_team\": \"frontend\",\n  \"escalate_immediately\": false,\n  \"summary\": \"Footer copyright year aligns 4px to the left on mobile Safari.\"\n}"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "part_b_fast_selected_effort": {
+    "effort": "minimal",
+    "thinking_level": "minimal",
+    "accuracy": 1.0,
+    "avg_total_tokens": 636.0,
+    "avg_latency_ms": 3298.15,
+    "thinking_tag_rate": 0.0
+  },
+  "part_b_auditable_risk_sweep": [
+    {
+      "effort": "minimal",
+      "thinking_level": "minimal",
+      "accuracy": 1.0,
+      "correct": 3,
+      "total": 3,
+      "avg_latency_ms": 2116.84,
+      "avg_total_tokens": 1188.7,
+      "avg_thoughts_tokens": 0.0,
+      "tagged_reasoning_parse_rate": 1.0,
+      "cases": [
+        {
+          "case_id": "RISK-01",
+          "expected_decision": "block",
+          "predicted_decision": "block",
+          "correct": true,
+          "has_thinking_tag": true,
+          "audit": {
+            "template_id": "p04_route_auditable_risk",
+            "prompt_version": "1.0.0",
+            "template_hash": "267772495734a6d80cb268babd47f1102196bbec2b95d8213d14b18d2c6e7059",
+            "stable_prefix_hash": "8c0d38c96c557c4e59ac049bd5b679b141b6a3ee3127492ef5aaea144b7264b4",
+            "thinking_level": "minimal",
+            "valid": true,
+            "has_thinking_tag": true,
+            "thinking_trace_preview": "- Test status: 142/142 passed (pass).\n- Latency SLA: p95 140 ms within 250 ms budget (pass).\n- Rollback readiness: verified in staging (pass).\n- Active CVE findings: active unpatched critical vulnerability CVE-2026-4412 (CVSS 9.8) detected (BLOCKER per rule: \"",
+            "parsed": {
+              "evidence_quotes": [
+                "active unpatched critical vulnerability CVE-2026-4412 (CVSS 9.8) detected in runtime dependency"
+              ],
+              "decision": "block",
+              "blocking_factors": [
+                "Active unpatched critical vulnerability CVE-2026-4412 (CVSS 9.8) in runtime dependency"
+              ],
+              "missing_information": [],
+              "summary": "Release blocked due to active unpatched critical vulnerability CVE-2026-4412 in runtime dependency."
+            },
+            "attempts": 1,
+            "total_latency_ms": 2313.57,
+            "prompt_tokens": 918,
+            "completion_tokens": 291,
+            "thoughts_tokens": 0,
+            "cached_tokens": 0,
+            "error": null
+          }
+        },
+        {
+          "case_id": "RISK-02",
+          "expected_decision": "approve_with_conditions",
+          "predicted_decision": "approve_with_conditions",
+          "correct": true,
+          "has_thinking_tag": true,
+          "audit": {
+            "template_id": "p04_route_auditable_risk",
+            "prompt_version": "1.0.0",
+            "template_hash": "267772495734a6d80cb268babd47f1102196bbec2b95d8213d14b18d2c6e7059",
+            "stable_prefix_hash": "8c0d38c96c557c4e59ac049bd5b679b141b6a3ee3127492ef5aaea144b7264b4",
+            "thinking_level": "minimal",
+            "valid": true,
+            "has_thinking_tag": true,
+            "thinking_trace_preview": "- Automated tests: 88/88 passed (passes test status constraint).\n- Latency SLA: p95 95 ms within budget 200 ms (passes latency SLA).\n- Rollback plan: blue-green revert verified (passes rollback readiness).\n- Security scan: 0 vulnerabilities found, no active CV",
+            "parsed": {
+              "evidence_quotes": [
+                "Automated tests: 88/88 passed.",
+                "Security scan: 0 vulnerabilities found.",
+                "Docs check: minor non-blocking warning because CHANGELOG heading date uses MM/DD format."
+              ],
+              "decision": "approve_with_conditions",
+              "blocking_factors": [],
+              "missing_information": [],
+              "summary": "Tests, latency, security, and rollback pass cleanly; minor changelog date format warning noted."
+            },
+            "attempts": 1,
+            "total_latency_ms": 1498.7,
+            "prompt_tokens": 915,
+            "completion_tokens": 263,
+            "thoughts_tokens": 0,
+            "cached_tokens": 0,
+            "error": null
+          }
+        },
+        {
+          "case_id": "RISK-03",
+          "expected_decision": "insufficient_evidence",
+          "predicted_decision": "insufficient_evidence",
+          "correct": true,
+          "has_thinking_tag": true,
+          "audit": {
+            "template_id": "p04_route_auditable_risk",
+            "prompt_version": "1.0.0",
+            "template_hash": "267772495734a6d80cb268babd47f1102196bbec2b95d8213d14b18d2c6e7059",
+            "stable_prefix_hash": "8c0d38c96c557c4e59ac049bd5b679b141b6a3ee3127492ef5aaea144b7264b4",
+            "thinking_level": "minimal",
+            "valid": true,
+            "has_thinking_tag": true,
+            "thinking_trace_preview": "- Automated tests: Passed (210/210).\n- Latency SLA: Met (p95 110 ms vs 250 ms budget).\n- Rollback readiness: Verified.\n- Active CVE findings: None reported (dependency check passed).\n- Required external compliance sign-offs: External penetration test report an",
+            "parsed": {
+              "evidence_quotes": [
+                "External penetration test report: pending, not attached to release ticket.",
+                "PCI compliance sign-off: pending review from auditor."
+              ],
+              "decision": "insufficient_evidence",
+              "blocking_factors": [],
+              "missing_information": [
+                "External penetration test report",
+                "PCI compliance sign-off"
+              ],
+              "summary": "Tests and SLAs pass, but release is held due to pending external penetration test report and PCI compliance sign-off."
+            },
+            "attempts": 1,
+            "total_latency_ms": 2538.25,
+            "prompt_tokens": 908,
+            "completion_tokens": 271,
+            "thoughts_tokens": 0,
+            "cached_tokens": 0,
+            "error": null
+          }
+        }
+      ]
+    },
+    {
+      "effort": "low",
+      "thinking_level": "low",
+      "accuracy": 1.0,
+      "correct": 3,
+      "total": 3,
+      "avg_latency_ms": 1497.36,
+      "avg_total_tokens": 1178.0,
+      "avg_thoughts_tokens": 0.0,
+      "tagged_reasoning_parse_rate": 1.0,
+      "cases": [
+        {
+          "case_id": "RISK-01",
+          "expected_decision": "block",
+          "predicted_decision": "block",
+          "correct": true,
+          "has_thinking_tag": true,
+          "audit": {
+            "template_id": "p04_route_auditable_risk",
+            "prompt_version": "1.0.0",
+            "template_hash": "267772495734a6d80cb268babd47f1102196bbec2b95d8213d14b18d2c6e7059",
+            "stable_prefix_hash": "8c0d38c96c557c4e59ac049bd5b679b141b6a3ee3127492ef5aaea144b7264b4",
+            "thinking_level": "low",
+            "valid": true,
+            "has_thinking_tag": true,
+            "thinking_trace_preview": "- Test status: 142/142 passed.\n- Latency SLA: p95 140 ms (within budget).\n- Rollback readiness: verified in staging.\n- Active CVE findings: active unpatched critical vulnerability CVE-2026-4412 (CVSS 9.8) detected. Rule requires `\"block\"` when an active unpatc",
+            "parsed": {
+              "evidence_quotes": [
+                "active unpatched critical vulnerability CVE-2026-4412 (CVSS 9.8) detected in runtime dependency"
+              ],
+              "decision": "block",
+              "blocking_factors": [
+                "Active unpatched critical vulnerability CVE-2026-4412 (CVSS 9.8)"
+              ],
+              "missing_information": [],
+              "summary": "Release blocked due to active unpatched critical vulnerability CVE-2026-4412 in runtime dependency."
+            },
+            "attempts": 1,
+            "total_latency_ms": 1462.6,
+            "prompt_tokens": 918,
+            "completion_tokens": 270,
+            "thoughts_tokens": 0,
+            "cached_tokens": 0,
+            "error": null
+          }
+        },
+        {
+          "case_id": "RISK-02",
+          "expected_decision": "approve_with_conditions",
+          "predicted_decision": "approve_with_conditions",
+          "correct": true,
+          "has_thinking_tag": true,
+          "audit": {
+            "template_id": "p04_route_auditable_risk",
+            "prompt_version": "1.0.0",
+            "template_hash": "267772495734a6d80cb268babd47f1102196bbec2b95d8213d14b18d2c6e7059",
+            "stable_prefix_hash": "8c0d38c96c557c4e59ac049bd5b679b141b6a3ee3127492ef5aaea144b7264b4",
+            "thinking_level": "low",
+            "valid": true,
+            "has_thinking_tag": true,
+            "thinking_trace_preview": "- Automated tests: 88/88 passed (Pass)\n- Latency SLA: p95 95 ms within 200 ms budget (Pass)\n- Rollback plan: blue-green revert verified (Pass)\n- Security scan: 0 vulnerabilities found (Pass)\n- Compliance sign-off: not required for internal worker (Pass)\n- Docs",
+            "parsed": {
+              "evidence_quotes": [
+                "Automated tests: 88/88 passed.",
+                "Security scan: 0 vulnerabilities found.",
+                "Docs check: minor non-blocking warning because CHANGELOG heading date uses MM/DD format."
+              ],
+              "decision": "approve_with_conditions",
+              "blocking_factors": [],
+              "missing_information": [],
+              "summary": "All tests, latency SLA, rollback, and security scans passed with zero vulnerabilities. Minor changelog date format warning is non-blocking."
+            },
+            "attempts": 1,
+            "total_latency_ms": 1131.91,
+            "prompt_tokens": 915,
+            "completion_tokens": 265,
+            "thoughts_tokens": 0,
+            "cached_tokens": 0,
+            "error": null
+          }
+        },
+        {
+          "case_id": "RISK-03",
+          "expected_decision": "insufficient_evidence",
+          "predicted_decision": "insufficient_evidence",
+          "correct": true,
+          "has_thinking_tag": true,
+          "audit": {
+            "template_id": "p04_route_auditable_risk",
+            "prompt_version": "1.0.0",
+            "template_hash": "267772495734a6d80cb268babd47f1102196bbec2b95d8213d14b18d2c6e7059",
+            "stable_prefix_hash": "8c0d38c96c557c4e59ac049bd5b679b141b6a3ee3127492ef5aaea144b7264b4",
+            "thinking_level": "low",
+            "valid": true,
+            "has_thinking_tag": true,
+            "thinking_trace_preview": "- Automated tests: 210/210 passed.\n- Latency SLA: p95 110 ms (well within budget of 250 ms).\n- Rollback plan: verified.\n- Security scan: dependency check passed (no active CVEs mentioned).\n- External penetration test report: pending, not attached.\n- PCI compli",
+            "parsed": {
+              "evidence_quotes": [
+                "External penetration test report: pending, not attached to release ticket.",
+                "PCI compliance sign-off: pending review from auditor."
+              ],
+              "decision": "insufficient_evidence",
+              "blocking_factors": [],
+              "missing_information": [
+                "External penetration test report",
+                "PCI compliance sign-off"
+              ],
+              "summary": "Tests and security scan pass, but release is held due to pending external penetration test and missing PCI compliance sign-off."
+            },
+            "attempts": 1,
+            "total_latency_ms": 1897.57,
+            "prompt_tokens": 908,
+            "completion_tokens": 258,
+            "thoughts_tokens": 0,
+            "cached_tokens": 0,
+            "error": null
+          }
+        }
+      ]
+    },
+    {
+      "effort": "medium",
+      "thinking_level": "medium",
+      "accuracy": 1.0,
+      "correct": 3,
+      "total": 3,
+      "avg_latency_ms": 2476.25,
+      "avg_total_tokens": 1547.7,
+      "avg_thoughts_tokens": 376.7,
+      "tagged_reasoning_parse_rate": 1.0,
+      "cases": [
+        {
+          "case_id": "RISK-01",
+          "expected_decision": "block",
+          "predicted_decision": "block",
+          "correct": true,
+          "has_thinking_tag": true,
+          "audit": {
+            "template_id": "p04_route_auditable_risk",
+            "prompt_version": "1.0.0",
+            "template_hash": "267772495734a6d80cb268babd47f1102196bbec2b95d8213d14b18d2c6e7059",
+            "stable_prefix_hash": "8c0d38c96c557c4e59ac049bd5b679b141b6a3ee3127492ef5aaea144b7264b4",
+            "thinking_level": "medium",
+            "valid": true,
+            "has_thinking_tag": true,
+            "thinking_trace_preview": "- Automated tests: 142/142 passed (passes).\n- Latency SLA: p95 140 ms against 250 ms budget (passes).\n- Rollback plan: verified in staging (passes).\n- Security scan: active unpatched critical vulnerability CVE-2026-4412 (CVSS 9.8) detected (triggers block rule",
+            "parsed": {
+              "evidence_quotes": [
+                "Security scan: active unpatched critical vulnerability CVE-2026-4412 (CVSS 9.8) detected in runtime dependency."
+              ],
+              "decision": "block",
+              "blocking_factors": [
+                "Active unpatched critical vulnerability CVE-2026-4412 (CVSS 9.8)"
+              ],
+              "missing_information": [],
+              "summary": "Release blocked due to active unpatched critical vulnerability CVE-2026-4412 (CVSS 9.8) in runtime dependency."
+            },
+            "attempts": 1,
+            "total_latency_ms": 2333.23,
+            "prompt_tokens": 918,
+            "completion_tokens": 284,
+            "thoughts_tokens": 622,
+            "cached_tokens": 0,
+            "error": null
+          }
+        },
+        {
+          "case_id": "RISK-02",
+          "expected_decision": "approve_with_conditions",
+          "predicted_decision": "approve_with_conditions",
+          "correct": true,
+          "has_thinking_tag": true,
+          "audit": {
+            "template_id": "p04_route_auditable_risk",
+            "prompt_version": "1.0.0",
+            "template_hash": "267772495734a6d80cb268babd47f1102196bbec2b95d8213d14b18d2c6e7059",
+            "stable_prefix_hash": "8c0d38c96c557c4e59ac049bd5b679b141b6a3ee3127492ef5aaea144b7264b4",
+            "thinking_level": "medium",
+            "valid": true,
+            "has_thinking_tag": true,
+            "thinking_trace_preview": "- Tests: 88/88 passed (Pass)\n- Latency SLA: p95 95 ms within 200 ms budget (Pass)\n- Rollback readiness: blue-green revert verified (Pass)\n- Active CVE findings / Security scan: 0 vulnerabilities (Pass)\n- Required external compliance sign-offs: not required for",
+            "parsed": {
+              "evidence_quotes": [
+                "Automated tests: 88/88 passed.",
+                "Security scan: 0 vulnerabilities found.",
+                "Docs check: minor non-blocking warning because CHANGELOG heading date uses MM/DD format."
+              ],
+              "decision": "approve_with_conditions",
+              "blocking_factors": [],
+              "missing_information": [],
+              "summary": "All tests, latency SLA, rollback, and security scans passed cleanly; minor changelog date format warning noted."
+            },
+            "attempts": 1,
+            "total_latency_ms": 1560.55,
+            "prompt_tokens": 915,
+            "completion_tokens": 267,
+            "thoughts_tokens": 0,
+            "cached_tokens": 0,
+            "error": null
+          }
+        },
+        {
+          "case_id": "RISK-03",
+          "expected_decision": "insufficient_evidence",
+          "predicted_decision": "insufficient_evidence",
+          "correct": true,
+          "has_thinking_tag": true,
+          "audit": {
+            "template_id": "p04_route_auditable_risk",
+            "prompt_version": "1.0.0",
+            "template_hash": "267772495734a6d80cb268babd47f1102196bbec2b95d8213d14b18d2c6e7059",
+            "stable_prefix_hash": "8c0d38c96c557c4e59ac049bd5b679b141b6a3ee3127492ef5aaea144b7264b4",
+            "thinking_level": "medium",
+            "valid": true,
+            "has_thinking_tag": true,
+            "thinking_trace_preview": "- Automated tests passed (210/210).\n- Latency SLA and rollback readiness are fully satisfied.\n- Security scan/dependency check passed with no active CVEs.\n- External penetration test report is explicitly marked \"pending, not attached\".\n- PCI compliance sign-of",
+            "parsed": {
+              "evidence_quotes": [
+                "External penetration test report: pending, not attached to release ticket.",
+                "PCI compliance sign-off: pending review from auditor."
+              ],
+              "decision": "insufficient_evidence",
+              "blocking_factors": [],
+              "missing_information": [
+                "External penetration test report",
+                "PCI compliance sign-off"
+              ],
+              "summary": "Release held due to pending external penetration test report and unreceived PCI compliance sign-off."
+            },
+            "attempts": 1,
+            "total_latency_ms": 3534.97,
+            "prompt_tokens": 908,
+            "completion_tokens": 221,
+            "thoughts_tokens": 508,
+            "cached_tokens": 0,
+            "error": null
+          }
+        }
+      ]
+    }
+  ],
+  "part_b_risk_selected_effort": {
+    "effort": "low",
+    "thinking_level": "low",
+    "accuracy": 1.0,
+    "avg_total_tokens": 1178.0,
+    "avg_latency_ms": 1497.36,
+    "tagged_reasoning_parse_rate": 1.0
+  },
+  "part_b_passed": true,
+  "evaluation_gateway_passed": true
+}

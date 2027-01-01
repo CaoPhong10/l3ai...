@@ -149,6 +149,8 @@ class LLMClient:
         messages: list[LLMMessage],
         json_mode: bool = True,
         max_tokens: int = 4096,
+        thinking_budget: int | None = None,
+        thinking_level: str | None = None,
     ) -> LLMResponse:
         start = time.perf_counter()
 
@@ -157,6 +159,13 @@ class LLMClient:
                 raise LLMClientError("Mock provider requires a mock_handler.")
             content = self._mock_handler(system_prompt, messages)
             latency_ms = round((time.perf_counter() - start) * 1000, 2)
+            mock_level_tokens = {"minimal": 0, "low": 64, "medium": 256, "high": 512}
+            if thinking_level is not None:
+                mock_thoughts = mock_level_tokens.get(thinking_level.lower(), 0)
+            elif thinking_budget:
+                mock_thoughts = int(thinking_budget // 4)
+            else:
+                mock_thoughts = 0
             return LLMResponse(
                 content=content,
                 provider=self.provider,
@@ -164,11 +173,25 @@ class LLMClient:
                 latency_ms=latency_ms,
                 prompt_tokens=0,
                 completion_tokens=0,
-                raw_metadata={"mode": "mock"},
+                raw_metadata={
+                    "mode": "mock",
+                    "thinking_budget": thinking_budget,
+                    "thinking_level": thinking_level,
+                    "thoughts_tokens": mock_thoughts,
+                    "cached_tokens": 0,
+                },
             )
 
         if self.provider == "gemini":
-            return self._call_gemini(system_prompt, messages, json_mode, max_tokens, start)
+            return self._call_gemini(
+                system_prompt,
+                messages,
+                json_mode,
+                max_tokens,
+                start,
+                thinking_budget=thinking_budget,
+                thinking_level=thinking_level,
+            )
         if self.provider == "anthropic":
             return self._call_anthropic(system_prompt, messages, max_tokens, start)
         return self._call_openai_compat(system_prompt, messages, json_mode, max_tokens, start)
@@ -180,6 +203,8 @@ class LLMClient:
         json_mode: bool,
         max_tokens: int,
         start: float,
+        thinking_budget: int | None = None,
+        thinking_level: str | None = None,
     ) -> LLMResponse:
         api_key = self._get_api_key()
         url = (
@@ -199,6 +224,10 @@ class LLMClient:
         }
         if json_mode:
             gen_config["responseMimeType"] = "application/json"
+        if thinking_level is not None:
+            gen_config["thinkingConfig"] = {"thinkingLevel": thinking_level}
+        elif thinking_budget is not None:
+            gen_config["thinkingConfig"] = {"thinkingBudget": int(thinking_budget)}
 
         payload: dict[str, Any] = {
             "system_instruction": {"parts": [{"text": system_prompt}]},
@@ -218,7 +247,7 @@ class LLMClient:
         if not candidates:
             raise LLMClientError(f"Gemini returned no candidates: {data}")
         parts = candidates[0].get("content", {}).get("parts", [])
-        text = "".join(p.get("text", "") for p in parts)
+        text = "".join(p.get("text", "") for p in parts if not p.get("thought", False))
         usage = data.get("usageMetadata", {})
         return LLMResponse(
             content=text,
@@ -227,6 +256,13 @@ class LLMClient:
             latency_ms=round((time.perf_counter() - start) * 1000, 2),
             prompt_tokens=usage.get("promptTokenCount"),
             completion_tokens=usage.get("candidatesTokenCount"),
+            raw_metadata={
+                "thoughts_tokens": usage.get("thoughtsTokenCount", 0) or 0,
+                "cached_tokens": usage.get("cachedContentTokenCount", 0) or 0,
+                "total_tokens": usage.get("totalTokenCount"),
+                "thinking_budget": thinking_budget,
+                "thinking_level": thinking_level,
+            },
         )
 
     def _call_anthropic(

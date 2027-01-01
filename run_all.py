@@ -22,6 +22,7 @@ import sys
 from src.p01_instruction_design.run_p01 import main as run_p01
 from src.p02_few_shot.run_p02 import main as run_p02
 from src.p03_prompt_robustness.run_p03 import main as run_p03
+from src.p04_prompt_standards.run_p04 import main as run_p04
 from src.skills_eval.eval_s01 import main as run_s01
 from src.skills_eval.eval_s03 import main as run_s03
 from src.skills_eval.eval_s04 import main as run_s04
@@ -48,6 +49,7 @@ def main() -> int:
             "p01",
             "p02",
             "p03",
+            "p04",
             "s01",
             "s03",
             "s04",
@@ -106,6 +108,22 @@ def main() -> int:
             f"[P03] Schema Valid: {p03['schema_valid_cases']}/{p03['total_cases']} | "
             f"Code Validator Pass: {p03['code_validator_passed_cases']}/{p03['total_cases']} | "
             f"Defended: {p03['cases_defended']}/{p03['total_cases']} ({p03['defense_success_rate']*100:.1f}%) | "
+            f"Gateway: {'PASS' if gate else 'FAIL'}"
+        )
+
+    if run_p or args.task == "p04":
+        p04 = run_p04(mode=args.mode)
+        gate = p04["evaluation_gateway_passed"]
+        all_passed = all_passed and gate
+        m = p04["part_a_metrics"]
+        print(
+            f"[P04] Governance: {'PASS' if p04['template_governance']['passed'] else 'FAIL'} | "
+            f"Schema: {m['schema_valid_cases']}/{m['total_cases']} | "
+            f"AnsAcc: {m['answerable_accuracy']*100:.1f}% | "
+            f"Abstention: {m['abstention_rate']*100:.1f}% (Recall {m['true_abstention_recall']*100:.1f}%) | "
+            f"Citations: {m['citation_grounding_rate']*100:.1f}% | "
+            f"FastBest: {p04['part_b_fast_selected_effort']['effort']} | "
+            f"RiskBest: {p04['part_b_risk_selected_effort']['effort']} | "
             f"Gateway: {'PASS' if gate else 'FAIL'}"
         )
 
